@@ -1,0 +1,87 @@
+---
+import { Image } from "astro:assets";
+import { MapPin, Phone, Mail, Clock } from "@lucide/astro";
+import logo from "../assets/logo-wordmark.png";
+import { business, services } from "../data/business";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-navy-950 text-white/80">
+  <div class="mx-auto max-w-7xl px-4 pb-24 pt-14 sm:px-6 sm:pb-14 lg:px-8">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <Image src={logo} alt={`Logo de ${business.name}`} class="h-14 w-auto" width={300} height={150} />
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
+          Taller de cilindros hidráulicos, mangueras y accesorios hidroneumáticos en
+          Moreno, atendiendo la zona oeste y noroeste del GBA.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-bold uppercase tracking-widest text-yellow-400">
+          Servicios
+        </h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/60">
+          {
+            services.map((service) => (
+              <li>
+                <a href="#servicios" class="transition hover:text-yellow-300">
+                  {service.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-bold uppercase tracking-widest text-yellow-400">
+          Contacto
+        </h3>
+        <ul class="mt-4 space-y-3 text-sm text-white/60">
+          <li class="flex items-start gap-2.5">
+            <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-yellow-400" strokeWidth={2.25} />
+            <span>{business.address.full}</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <Phone class="mt-0.5 h-4 w-4 shrink-0 text-yellow-400" strokeWidth={2.25} />
+            <a href={`tel:${business.phoneTel}`} class="transition hover:text-yellow-300">
+              {business.phoneDisplay}
+            </a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <Mail class="mt-0.5 h-4 w-4 shrink-0 text-yellow-400" strokeWidth={2.25} />
+            <a href={`mailto:${business.email}`} class="break-all transition hover:text-yellow-300">
+              {business.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-bold uppercase tracking-widest text-yellow-400">
+          Horarios
+        </h3>
+        <ul class="mt-4 space-y-2 text-sm text-white/60">
+          {
+            business.hours.map((h) => (
+              <li class="flex items-start gap-2.5">
+                <Clock class="mt-0.5 h-4 w-4 shrink-0 text-yellow-400" strokeWidth={2.25} />
+                <span>
+                  <span class="block text-white/80">{h.days}</span>
+                  {h.ranges.join(" y ")}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
+      <p>© {year} {business.name}. Todos los derechos reservados.</p>
+      <p>Moreno · San Miguel · Los Polvorines · Zona Oeste y Noroeste GBA</p>
+    </div>
+  </div>
+</footer>
