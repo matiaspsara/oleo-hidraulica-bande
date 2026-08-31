@@ -6,6 +6,7 @@ import { business } from "../data/business";
 
 const navLinks = [
   { href: "#servicios", label: "Servicios" },
+  { href: "#trabajos", label: "Trabajos" },
   { href: "#contacto", label: "Contacto" },
 ];
 
@@ -22,8 +23,8 @@ const waHref = `https://wa.me/${business.whatsappNumber}?text=${waMessage}`;
         src={logo}
         alt={`Logo de ${business.name}, taller hidráulico en Moreno`}
         class="h-auto w-32 sm:w-40"
-        width={401}
-        height={197}
+        widths={[240, 400, 480]}
+        sizes="(min-width: 640px) 160px, 128px"
       />
     </a>
 

@@ -48,6 +48,8 @@ export type Service = {
   description: string;
   icon: string;
   keyword: string;
+  photo: string; // nombre de archivo en src/assets/fotos/
+  photoAlt: string;
 };
 
 // Servicios reales del taller (datos-taller.md), con copy ampliado para SEO on-page.
@@ -58,6 +60,8 @@ export const services: Service[] = [
       "Fabricamos y reparamos cilindros hidráulicos a medida: camisas, vástagos, sellos y prensado, con repuestos de calidad.",
     icon: "Cylinder",
     keyword: "cilindro hidráulico",
+    photo: "reparacion-cilindro-hidraulico-torno.jpg",
+    photoAlt: "Cilindro hidráulico montado en torno durante una reparación en el taller",
   },
   {
     title: "Armado de mangueras en el acto",
@@ -65,6 +69,8 @@ export const services: Service[] = [
       "Armado de mangueras hidráulicas al instante mientras esperás, con prensado profesional y stock de terminales.",
     icon: "Cable",
     keyword: "reparación de mangueras",
+    photo: "manguera-hidraulica-conexion.jpg",
+    photoAlt: "Manguera hidráulica con conexión armada en el taller",
   },
   {
     title: "Reparación de hidrogrúas, volcadores y bateas",
@@ -72,6 +78,8 @@ export const services: Service[] = [
       "Service y reparación de sistemas hidráulicos de hidrogrúas, volcadores y bateas para transporte y obra.",
     icon: "Truck",
     keyword: "reparación de hidrogrúas",
+    photo: "gato-hidraulico-taller.jpg",
+    photoAlt: "Equipo hidráulico de elevación reparado en el taller",
   },
   {
     title: "Reparación de criques, zorras y prensas",
@@ -79,6 +87,8 @@ export const services: Service[] = [
       "Diagnóstico y reparación de criques, zorras hidráulicas y prensas industriales de todo tipo y capacidad.",
     icon: "ArrowUpDown",
     keyword: "reparación de criques y zorras",
+    photo: "prensa-hidraulica-equipo.jpg",
+    photoAlt: "Prensa hidráulica de taller lista para reparación de componentes",
   },
   {
     title: "Sellos hidráulicos",
@@ -86,6 +96,8 @@ export const services: Service[] = [
       "Venta y colocación de sellos hidráulicos y kits de sellado para cilindros y componentes de todas las medidas.",
     icon: "Disc3",
     keyword: "sellos hidráulicos",
+    photo: "reten-hidraulico-detalle.jpg",
+    photoAlt: "Detalle de retén y sello hidráulico de cilindro",
   },
   {
     title: "Accesorios hidráulicos",
@@ -93,6 +105,8 @@ export const services: Service[] = [
       "Amplio stock de accesorios hidráulicos: racores, adaptadores, válvulas y conexiones para todo tipo de equipo.",
     icon: "Settings2",
     keyword: "accesorios hidráulicos",
+    photo: "accesorios-sellos-nylon.jpg",
+    photoAlt: "Stock de accesorios y sellos hidráulicos en el taller",
   },
   {
     title: "Accesorios neumáticos",
@@ -100,6 +114,8 @@ export const services: Service[] = [
       "Accesorios neumáticos y componentes para circuitos de aire comprimido, industriales y de servicio pesado.",
     icon: "Wind",
     keyword: "accesorios neumáticos",
+    photo: "variedad-retenes-orings.jpg",
+    photoAlt: "Variedad de retenes y o-rings para accesorios neumáticos e hidráulicos",
   },
   {
     title: "Mangueras A/C y dirección hidráulica",
@@ -107,5 +123,7 @@ export const services: Service[] = [
       "Armado de mangueras de aire acondicionado y dirección hidráulica para vehículos particulares y de carga.",
     icon: "AirVent",
     keyword: "mangueras de dirección hidráulica",
+    photo: "retenes-y-sellos-hidraulicos.jpg",
+    photoAlt: "Repuestos y sellos para mangueras de dirección hidráulica",
   },
 ];

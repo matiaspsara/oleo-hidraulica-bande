@@ -11,7 +11,13 @@ const year = new Date().getFullYear();
   <div class="mx-auto max-w-7xl px-4 pb-24 pt-14 sm:px-6 sm:pb-14 lg:px-8">
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
       <div>
-        <Image src={logo} alt={`Logo de ${business.name}`} class="h-14 w-auto" width={300} height={150} />
+        <Image
+          src={logo}
+          alt={`Logo de ${business.name}`}
+          class="h-14 w-auto"
+          widths={[280, 400]}
+          sizes="280px"
+        />
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
           Taller de cilindros hidráulicos, mangueras y accesorios hidroneumáticos en
           Moreno, atendiendo la zona oeste y noroeste del GBA.
