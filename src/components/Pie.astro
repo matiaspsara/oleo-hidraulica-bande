@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import logo from '../assets/marca/logo.webp';
 import BotonWA from './BotonWA.astro';
 import { secciones } from '../data/secciones';
-import { negocio, GOOGLE_MAPS_URL } from '../config';
+import { negocio, COMO_LLEGAR_URL, GOOGLE_FICHA_URL } from '../config';
 ---
 <footer class="oscuro">
   <div>
@@ -19,7 +19,8 @@ import { negocio, GOOGLE_MAPS_URL } from '../config';
     <p>Lunes a viernes de 8:30 a 12:00 y de 14:00 a 17:00.<br>Sábados de 8:30 a 12:00.<br>Domingos cerrado.</p>
     <p class="pie-links">
       <BotonWA clase="" icono={false}>WhatsApp</BotonWA>
-      <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener" data-evento="clic_ficha_google">Google Maps</a>
+      <a href={COMO_LLEGAR_URL} target="_blank" rel="noopener" data-evento="clic_como_llegar" data-detalle="pie">Cómo llegar</a>
+      <a href={GOOGLE_FICHA_URL} target="_blank" rel="noopener" data-evento="clic_ficha_google">Ficha en Google</a>
     </p>
   </div>
   <nav aria-label="Secciones, pie de página">

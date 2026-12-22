@@ -1,7 +1,7 @@
 ---
 import BotonWA from './BotonWA.astro';
 import Horarios from './Horarios.astro';
-import { negocio, horarios, GOOGLE_MAPS_URL, COMO_LLEGAR_URL, MAPA_EMBEBIDO_URL, GOOGLE_REVIEW_URL } from '../config';
+import { negocio, horarios, GOOGLE_FICHA_URL, COMO_LLEGAR_URL, MAPA_EMBEBIDO_URL, GOOGLE_REVIEW_URL } from '../config';
 ---
 <section id="ubicacion">
   <div class="dir">
@@ -9,11 +9,11 @@ import { negocio, horarios, GOOGLE_MAPS_URL, COMO_LLEGAR_URL, MAPA_EMBEBIDO_URL,
     <p>Acercate al taller en el horario de atención. Si venís con un equipo grande, escribinos antes.</p>
     <div class="fila">
       <a class="btn" href={COMO_LLEGAR_URL} target="_blank" rel="noopener" data-evento="clic_como_llegar" data-detalle="ubicacion">Cómo llegar</a>
-      <BotonWA clase="btn linea">Consultar por WhatsApp</BotonWA>
+      <BotonWA clase="btn linea" mensaje="foto">Enviar foto por WhatsApp</BotonWA>
     </div>
     <p class="enlaces">
-      <a class="link" href={`tel:${negocio.telefonoLink}`} data-evento="clic_llamar" data-detalle="ubicacion">{negocio.telefono}</a>
-      <a class="link" href={GOOGLE_MAPS_URL} target="_blank" rel="noopener" data-evento="clic_ficha_google">Ver el taller en Google Maps</a>
+      <a class="link" href={`tel:${negocio.telefonoLink}`} data-evento="clic_llamar" data-detalle="ubicacion">Llamar al {negocio.telefono}</a>
+      <a class="link" href={GOOGLE_FICHA_URL} target="_blank" rel="noopener" data-evento="clic_ficha_google">Ver ficha en Google</a>
     </p>
     <Horarios />
     {GOOGLE_REVIEW_URL && (

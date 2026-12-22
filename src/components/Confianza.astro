@@ -1,4 +1,6 @@
 ---
+import Foto from './Foto.astro';
+import { fotos } from '../data/fotos';
 import { porConfirmar } from '../config';
 const motivos = [
   ['Consultás antes de moverte', 'Mandás una foto por WhatsApp y te decimos qué traer o qué dato falta.'],
@@ -15,6 +17,13 @@ const motivos = [
 ];
 ---
 <section id="confianza">
-  <h2>Por qué traerlo a Oleohidráulica Bande</h2>
+  <div class="presentacion">
+    <div>
+      <h2>Un taller de oleohidráulica en Moreno</h2>
+      <p>En Oleohidráulica Bande armamos mangueras, y reparamos y fabricamos cilindros hidráulicos. También trabajamos con hidrogrúas, volcadores, criques, zorras y prensas.</p>
+      <p>Estamos en Av. Libertador 2241. Podés acercarte con la pieza o escribirnos antes, y vemos juntos qué hace falta.</p>
+    </div>
+    <figure><Foto {...fotos.taller} widths={[400, 640, 900, 1200]} sizes="(min-width:1240px) 560px, (min-width:700px) 46vw, 100vw" /></figure>
+  </div>
   <dl class="motivos">{motivos.map(([titulo, texto]) => <div><dt>{titulo}</dt><dd>{texto}</dd></div>)}</dl>
 </section>
