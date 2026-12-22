@@ -1,11 +1,11 @@
 ---
 const problemas = [
-  ['El crique levanta y se baja solo', 'Puede haber un sello gastado o una válvula que no cierra bien. Dejá de usarlo hasta revisarlo.'],
-  ['El cilindro está mojado de aceite', 'Suele indicar una pérdida en los sellos, que a veces viene de un vástago dañado. Hay que ver las dos cosas.'],
-  ['La caja del volcador sube lento', 'Puede ser poco aceite, aire en el circuito, la bomba o el cilindro. No la fuerces con carga.'],
-  ['La manguera tiene un globo', 'La estructura interna está dañada y puede reventar. Pará el equipo y no la toques.'],
-  ['La manguera pierde aceite', 'Puede ser la goma, el terminal o la conexión. No busques la pérdida con la mano: el aceite a presión puede atravesar la piel.'],
-  ['El equipo perdió fuerza', 'Puede faltar presión por la bomba, una válvula o una fuga interna. Hace falta medir para saberlo.'],
+  ['El crique levanta y se baja solo', 'Puede deberse a un sello gastado o a una válvula que no cierra bien. Dejá de usarlo hasta que se revise.'],
+  ['El cilindro está mojado de aceite', 'Puede deberse a sellos gastados, a un vástago dañado o a una conexión que pierde. Hay que revisarlo para saber de dónde viene.'],
+  ['La caja del volcador sube lento', 'Puede deberse a la bomba, a una válvula, al cilindro o al nivel de aceite. No la fuerces con carga ni te pongas debajo de la caja levantada.'],
+  ['La manguera tiene un globo', 'Puede indicar un daño en la estructura interna, con riesgo de rotura. Dejá de usar el equipo y no la toques.'],
+  ['La manguera pierde aceite', 'Puede deberse a la goma, al terminal o a la conexión. No busques la pérdida con la mano: el aceite a presión puede atravesar la piel.'],
+  ['El equipo perdió fuerza', 'Puede deberse a la bomba, a una válvula o a una fuga interna. Hace falta medir la presión en el taller para saberlo.'],
 ];
 ---
 <section id="problemas" class="gris">
@@ -13,7 +13,7 @@ const problemas = [
   <dl class="problemas">{problemas.map(([titulo, texto]) => <div><dt>{titulo}</dt><dd>{texto}</dd></div>)}</dl>
   <div class="seguridad">
     <h3>Antes que nada, cuidate</h3>
-    <p>Una manguera con globos, daños visibles o pérdidas es un riesgo. Detené el equipo y no manipules líneas con presión. Nunca trabajes debajo de una carga sostenida solo por un sistema hidráulico.</p>
+    <p>Ante un globo, un daño visible o una pérdida, dejá de usar el equipo y mantené a la gente lejos. No aflojes conexiones ni abras el circuito: puede quedar presión aunque el motor esté apagado. Nunca te pongas debajo de una carga sostenida solo por un sistema hidráulico. Si el aceite te lastimó la piel, andá a una guardia enseguida, aunque la herida parezca chica.</p>
   </div>
-  <p class="nota">Esta información es orientativa y no reemplaza la revisión del equipo.</p>
+  <p class="nota">Esta información es orientativa y no reemplaza la revisión del equipo ni las indicaciones del fabricante.</p>
 </section>

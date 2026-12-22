@@ -24,6 +24,9 @@ export const horarios: number[][][] = [[], semana, semana, semana, semana, seman
 // la misma dirección y el mismo teléfono (diciembre de 2026).
 const CID = '7536755032019214528';
 const PLACE_ID = 'ChIJ64X3C0SVvJURwKCkKsXul2g';
+// Enlace para compartir la ficha: es el del botón "Ver ficha en Google".
+export const GOOGLE_FICHA_URL = 'https://share.google/76eUc25HqXXPEUShZ';
+// La misma ficha, abierta en Google Maps. Se usa en los datos para buscadores.
 export const GOOGLE_MAPS_URL = `https://www.google.com/maps?cid=${CID}`;
 export const COMO_LLEGAR_URL = `https://www.google.com/maps/dir/?api=1&destination=Av.+Libertador+2241%2C+Moreno%2C+Buenos+Aires&destination_place_id=${PLACE_ID}`;
 export const MAPA_EMBEBIDO_URL = `https://www.google.com/maps?cid=${CID}&hl=es-419&output=embed`;
@@ -36,7 +39,7 @@ export const GOOGLE_REVIEW_URL = '';
 export const GA4_ID = '';
 
 // Datos que tiene que confirmar Lucho. Cada uno aparece en
-// "Por qué traerlo al taller" recién cuando deja de estar vacío.
+// la presentación del taller recién cuando deja de estar vacío.
 export const porConfirmar = {
   experiencia: '',
   equipo: '',
@@ -47,6 +50,7 @@ export const porConfirmar = {
 
 const mensajes = {
   general: 'Hola, quiero hacer una consulta.',
+  foto: 'Hola, quiero hacer una consulta. Te envío una foto de la pieza o del equipo.',
   manguera: 'Hola, quiero consultar por una manguera hidráulica. Te envío fotos de ambas puntas y te cuento en qué equipo se utiliza.',
   vehiculo: 'Hola, quiero consultar por una manguera de aire acondicionado o dirección hidráulica. Te paso marca, modelo y año del vehículo.',
   cilindro: 'Hola, tengo una consulta por un cilindro hidráulico. Te envío unas fotos y te cuento qué problema presenta.',

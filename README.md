@@ -12,7 +12,7 @@ Sitio de una página hecho con [Astro](https://docs.astro.build). Vercel lo publ
 
 | Qué | Dónde |
 |---|---|
-| Teléfono, dirección, mensajes de WhatsApp y enlaces de Google Maps | `src/config.ts` |
+| Teléfono, dirección, mensajes de WhatsApp y enlaces de Google (cómo llegar, ficha y reseñas) | `src/config.ts` |
 | Horarios de la tabla, del cartel "Abierto ahora" y de Google | `horarios` en `src/config.ts`. El texto de la portada y el del pie se cambian en `Portada.astro` y `Pie.astro` |
 | Fotos y galería de trabajos | `src/data/fotos.ts` |
 | Tarjetas de servicios | `src/data/servicios.ts` |
@@ -23,6 +23,8 @@ Sitio de una página hecho con [Astro](https://docs.astro.build). Vercel lo publ
 
 1. Guardar el archivo en `src/assets/fotos/`, en JPG y con 1400 px de ancho o más.
 2. Cambiar el `import` y el texto `alt` en `src/data/fotos.ts`.
+
+Usar solo fotos propias del taller. Si se ve una etiqueta, una patente o la marca de otro fabricante, recortarla antes: los recortes están en `src/assets/fotos/recortes/`.
 
 Astro genera los tamaños y el formato WebP. Para sumar un trabajo a la galería, agregar una línea a `trabajos`.
 
@@ -50,7 +52,7 @@ En `porConfirmar` (`src/config.ts`) hay lugar para experiencia, equipo, taller, 
 | `clic_whatsapp` | Clic en WhatsApp. `detalle` dice el servicio y `seccion`, desde dónde |
 | `clic_llamar` | Clic en el teléfono |
 | `clic_como_llegar` | Clic en "Cómo llegar" |
-| `clic_ficha_google` | Clic en la ficha de Maps |
+| `clic_ficha_google` | Clic en "Ver ficha en Google" |
 | `ver_seccion` | Primera vez que la persona llega a cada sección |
 
 **Search Console:** agregar el sitio en [search.google.com/search-console](https://search.google.com/search-console), verificarlo y enviar `sitemap-index.xml`.

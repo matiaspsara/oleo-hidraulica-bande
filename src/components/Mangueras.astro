@@ -7,9 +7,9 @@ import BotonWA from './BotonWA.astro';
     <p>Muchas se arman en el momento. Depende de los componentes que lleve y de la complejidad del trabajo, así que conviene consultar antes de venir.</p>
   </div>
   <ol class="pasos">
-    <li><h3>Traé la usada</h3><p>Sirve de muestra aunque esté reventada. No le cortes las puntas.</p></li>
-    <li><h3>Si está puesta, mandá fotos</h3><p>Una de cada punta, de cerca y con buena luz. Sacalas con el equipo apagado.</p></li>
-    <li><h3>Contanos dónde va</h3><p>El largo aproximado, qué equipo es y qué mueve esa manguera.</p></li>
+    <li><h3>Si ya está desmontada, traela</h3><p>Sirve de muestra aunque esté rota. No le cortes las puntas.</p></li>
+    <li><h3>Si está puesta, mandá fotos</h3><p>Una de cada punta, con buena luz. Con el equipo apagado, sin presión y sin desconectar nada.</p></li>
+    <li><h3>Contanos dónde va</h3><p>Qué equipo es y qué mueve esa manguera. Si tenés el manual o la chapa de datos, mandanos una foto.</p></li>
     <li><h3>La preparamos</h3><p>En el taller verificamos las especificaciones y armamos el conjunto adecuado.</p></li>
   </ol>
   <BotonWA mensaje="manguera">Enviar foto de mi manguera</BotonWA>
@@ -25,9 +25,21 @@ import BotonWA from './BotonWA.astro';
   <dl class="marca">
     <div><dt>Tipo: SAE 100R2AT</dt><dd>La norma y la construcción. En este caso, dos mallas de acero.</dd></div>
     <div><dt>Diámetro: 1/2"</dt><dd>La medida interior, por donde pasa el aceite.</dd></div>
-    <div><dt>Presión: 4000 PSI</dt><dd>La presión máxima de trabajo de esa manguera.</dd></div>
+    <div><dt>Presión: 4000 PSI</dt><dd>La presión máxima de trabajo de esa manguera. La del conjunto armado depende también de los terminales.</dd></div>
   </dl>
-  <p class="aviso">Es un ejemplo ilustrativo. Una manguera que soporta más presión no siempre sirve de reemplazo: también hay que verificar el tipo, el diámetro, el fluido, la temperatura, los terminales y lo que pide el circuito. Esa selección la hacemos en el taller.</p>
+  <div class="aviso">
+    <h3>Cómo se elige el reemplazo</h3>
+    <p>Se elige según las especificaciones del equipo, no solo comparando los PSI impresos. Hay que verificar:</p>
+    <ul>
+      <li>La presión de trabajo de todo el conjunto, con sus terminales</li>
+      <li>El fluido que usa el equipo</li>
+      <li>La temperatura a la que trabaja</li>
+      <li>El diámetro interior y el largo</li>
+      <li>El tipo y la medida de los terminales</li>
+      <li>Las características del circuito</li>
+    </ul>
+    <p class="nota">La manguera del dibujo es un ejemplo ilustrativo.</p>
+  </div>
   <div class="tira">
     <h3>Aire acondicionado y dirección hidráulica</h3>
     <p>También armamos mangueras para vehículos. Pasanos marca, modelo y año.</p>

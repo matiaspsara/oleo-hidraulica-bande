@@ -10,13 +10,14 @@ import cilindroGrande from '../assets/fotos/vastago-cilindro-banco-trabajo.jpg';
 import prensa from '../assets/fotos/prensa-hidraulica-equipo.jpg';
 import cilindroVertical from '../assets/fotos/cilindro-hidraulico-vertical.jpg';
 import reparado from '../assets/fotos/cilindro-reparado-identificado.jpg';
-import armado from '../assets/fotos/cilindro-hidraulico-armado.jpg';
+import armado from '../assets/fotos/recortes/cilindro-armado.jpg';
 import nylon from '../assets/fotos/accesorios-sellos-nylon.jpg';
 import bomba from '../assets/fotos/reparacion-caja-reductora.jpg';
 import roscada from '../assets/fotos/reten-hidraulico-detalle.jpg';
 import banco from '../assets/fotos/banco-pruebas-hidraulico.jpg';
 import tapaAntes from '../assets/fotos/pieza-desgastada-antes-reparacion.jpg';
 import tapaDespues from '../assets/fotos/pieza-nueva-despues-reparacion.jpg';
+import taller from '../assets/fotos/eje-largo-mecanizado.jpg';
 import torno from '../assets/fotos/reparacion-cilindro-hidraulico-torno.jpg';
 
 export const fotos = {
@@ -28,12 +29,13 @@ export const fotos = {
   cilindroGrande: { src: cilindroGrande, alt: 'Cilindro hidráulico de gran tamaño apoyado sobre caballetes en el taller' },
   prensa: { src: prensa, alt: 'Prensa hidráulica manual con manómetro' },
   cilindroVertical: { src: cilindroVertical, alt: 'Cilindro hidráulico con tensores, parado sobre el banco de trabajo' },
+  taller: { src: taller, alt: 'Interior del taller, con un vástago largo sobre el banco y el portón abierto al fondo' },
 };
 
 // Galería "Trabajos realizados". "ancha" ocupa dos columnas: usarla con fotos horizontales.
 export const trabajos = [
   { src: reparado, categoria: 'Reparación de cilindros', texto: 'Cilindro con la reparación anotada en el cuerpo.', alt: 'Cilindro hidráulico negro con la palabra reparado escrita a mano' },
-  { src: armado, categoria: 'Reparación de cilindros', texto: 'Cilindro armado, con su conexión colocada.', alt: 'Cilindro hidráulico armado sobre la morsa, con codo y manguera' },
+  { src: armado, categoria: 'Reparación de cilindros', texto: 'Cabezal y punta roscada de un cilindro armado.', alt: 'Cabezal de un cilindro hidráulico armado, con sus tornillos y la punta del vástago roscada' },
   { src: nylon, categoria: 'Componentes', texto: 'Piezas de nylon torneadas, con sus sellos.', alt: 'Piezas de nylon blanco con aros de goma negros', ancha: true },
   { src: bomba, categoria: 'Componentes', texto: 'Bomba hidráulica doble sobre el banco.', alt: 'Bomba hidráulica doble suspendida con una cadena sobre un banco metálico', ancha: true },
   { src: roscada, categoria: 'Componentes', texto: 'Pieza roscada de un cilindro, mecanizada.', alt: 'Mano sosteniendo una pieza de acero roscada y mecanizada' },
