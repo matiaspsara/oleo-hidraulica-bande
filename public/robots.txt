@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.oleohidraulicabande.com.ar/sitemap-index.xml
+Sitemap: https://oleo-hidraulica-bande.vercel.app/sitemap-index.xml
