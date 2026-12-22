@@ -1,0 +1,19 @@
+---
+import BotonWA from './BotonWA.astro';
+import Foto from './Foto.astro';
+import { servicios } from '../data/servicios';
+---
+<section id="servicios">
+  <h2>Qué hacemos en el taller</h2>
+  <div class="servicios">
+    {servicios.map((s) => (
+      <article>
+        <figure><Foto {...s.foto} widths={[240, 400, 640, 800]} sizes="(min-width:960px) 380px, (min-width:640px) 46vw, 112px" /></figure>
+        <h3>{s.nombre}</h3>
+        <p class="problema">{s.problema}</p>
+        <p class="detalle">{s.texto}</p>
+        <BotonWA clase="link" mensaje={s.mensaje} icono={false}>{s.boton}</BotonWA>
+      </article>
+    ))}
+  </div>
+</section>

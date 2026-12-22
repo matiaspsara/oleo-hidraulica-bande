@@ -1,0 +1,15 @@
+---
+import Foto from './Foto.astro';
+import { trabajos } from '../data/fotos';
+---
+<section id="trabajos" class="gris">
+  <h2>Trabajos realizados en nuestro taller</h2>
+  <div class="galeria" tabindex="0" role="region" aria-label="Galería de trabajos">
+    {trabajos.map(({ src, alt, categoria, texto, ancha }) => (
+      <figure class:list={{ ancha }}>
+        <div><Foto src={src} alt={alt} widths={[300, 480, 760, 1000]} sizes={ancha ? '(min-width:900px) 590px, 84vw' : '(min-width:900px) 290px, 66vw'} /></div>
+        <figcaption><strong>{categoria}</strong>{texto}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>

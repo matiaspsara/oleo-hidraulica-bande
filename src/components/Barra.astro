@@ -1,0 +1,9 @@
+---
+import BotonWA from './BotonWA.astro';
+import { negocio, COMO_LLEGAR_URL } from '../config';
+---
+<nav class="barra" aria-label="Contacto rápido">
+  <BotonWA clase="">WhatsApp</BotonWA>
+  <a href={`tel:${negocio.telefonoLink}`} data-evento="clic_llamar" data-detalle="barra">Llamar</a>
+  <a href={COMO_LLEGAR_URL} target="_blank" rel="noopener" data-evento="clic_como_llegar" data-detalle="barra">Cómo llegar</a>
+</nav>

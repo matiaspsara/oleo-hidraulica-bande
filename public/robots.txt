@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://oleo-hidraulica-bande.vercel.app/sitemap-index.xml
