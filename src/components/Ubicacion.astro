@@ -1,0 +1,54 @@
+---
+import BotonWA from './BotonWA.astro';
+import Horarios from './Horarios.astro';
+import { negocio, horarios, GOOGLE_MAPS_URL, COMO_LLEGAR_URL, MAPA_EMBEBIDO_URL, GOOGLE_REVIEW_URL } from '../config';
+---
+<section id="ubicacion">
+  <div class="dir">
+    <h2>{negocio.calle}, {negocio.localidad}</h2>
+    <p>Acercate al taller en el horario de atención. Si venís con un equipo grande, escribinos antes.</p>
+    <div class="fila">
+      <a class="btn" href={COMO_LLEGAR_URL} target="_blank" rel="noopener" data-evento="clic_como_llegar" data-detalle="ubicacion">Cómo llegar</a>
+      <BotonWA clase="btn linea">Consultar por WhatsApp</BotonWA>
+    </div>
+    <p class="enlaces">
+      <a class="link" href={`tel:${negocio.telefonoLink}`} data-evento="clic_llamar" data-detalle="ubicacion">{negocio.telefono}</a>
+      <a class="link" href={GOOGLE_MAPS_URL} target="_blank" rel="noopener" data-evento="clic_ficha_google">Ver el taller en Google Maps</a>
+    </p>
+    <Horarios />
+    {GOOGLE_REVIEW_URL && (
+      <div class="resena">
+        <p>¿Ya trabajaste con nosotros? Tu opinión nos ayuda a seguir mejorando.</p>
+        <a class="btn linea" href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener" data-evento="clic_resena">Dejar una reseña en Google</a>
+      </div>
+    )}
+  </div>
+  <iframe src={MAPA_EMBEBIDO_URL} title="Mapa del taller en Av. Libertador 2241, Moreno" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+<script is:inline define:vars={{ horarios }}>
+  // Muestra si el taller está abierto, siempre con la hora de Buenos Aires.
+  const dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const hora = (m) => Math.floor(m / 60) + (m % 60 ? ':' + String(m % 60).padStart(2, '0') : '');
+  const estado = document.getElementById('estado');
+  const ver = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Argentina/Buenos_Aires', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    const d = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), m = p.hour * 60 + +p.minute;
+    const ahora = horarios[d].find((t) => m >= t[0] && m < t[1]);
+    let texto;
+    if (ahora) texto = 'Abierto ahora, hasta las ' + hora(ahora[1]);
+    else {
+      const luego = horarios[d].find((t) => t[0] > m);
+      if (luego) texto = 'Cerrado ahora. Abre hoy a las ' + hora(luego[0]);
+      else {
+        let n = 1;
+        while (!horarios[(d + n) % 7].length) n++;
+        texto = 'Cerrado ahora. Abre ' + (n === 1 ? 'mañana' : 'el ' + dias[(d + n) % 7]) + ' a las ' + hora(horarios[(d + n) % 7][0][0]);
+      }
+    }
+    estado.className = ahora ? 'abierto' : '';
+    estado.lastElementChild.textContent = texto;
+    for (const r of document.querySelectorAll('tr[data-d]')) r.className = r.dataset.d.split(' ').includes(String(d)) ? 'hoy' : '';
+  };
+  ver();
+  setInterval(ver, 60000);
+</script>

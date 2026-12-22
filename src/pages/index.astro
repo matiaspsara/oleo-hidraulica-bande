@@ -1,389 +1,58 @@
 ---
-// El dominio sale de "site" en astro.config.mjs.
+import Base from '../layouts/Base.astro';
+import Portada from '../components/Portada.astro';
+import Servicios from '../components/Servicios.astro';
+import Mangueras from '../components/Mangueras.astro';
+import Cilindros from '../components/Cilindros.astro';
+import Equipos from '../components/Equipos.astro';
+import Trabajos from '../components/Trabajos.astro';
+import Confianza from '../components/Confianza.astro';
+import Problemas from '../components/Problemas.astro';
+import Ubicacion from '../components/Ubicacion.astro';
+import { servicios } from '../data/servicios';
+import { negocio, horarios, GOOGLE_MAPS_URL } from '../config';
+
 const url = new URL('/', Astro.site).href;
-const imagen = new URL('/og-image.jpg', Astro.site).href;
-const negocio = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Oleohidráulica Bande",
-  "url": url,
-  "image": imagen,
-  "description": "Taller de oleohidráulica en Moreno: armado de mangueras en el acto, cilindros hidráulicos, sellos, accesorios y reparación de equipos.",
-  "telephone": "+54 9 11 6800-0989",
-  "email": "oleohidraulicabande@gmail.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Av. Libertador 2241",
-    "addressLocality": "Moreno",
-    "addressRegion": "Buenos Aires",
-    "addressCountry": "AR"
+const dias = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const hora = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+// Sin puntuaciones ni reseñas: solo se agregan si existen y se pueden respaldar.
+const datos = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${url}#negocio`,
+  name: negocio.nombre,
+  url,
+  image: new URL('/og-image.jpg', Astro.site).href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  telephone: negocio.telefonoLink,
+  email: negocio.email,
+  hasMap: GOOGLE_MAPS_URL,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: negocio.calle,
+    addressLocality: negocio.localidad,
+    addressRegion: negocio.provincia,
+    postalCode: negocio.codigoPostal,
+    addressCountry: 'AR',
   },
-  "openingHoursSpecification": [
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:30", "closes": "12:00"},
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "14:00", "closes": "17:00"},
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "12:00"}
-  ],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Servicios",
-    "itemListElement": [
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Armado de mangueras hidráulicas en el acto"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Armado de mangueras de aire acondicionado y dirección hidráulica"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Fabricación y reparación de cilindros hidráulicos"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Reparación de criques, zorras y prensas"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Reparación de hidrogrúas, volcadores y bateas"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Accesorios hidráulicos"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Accesorios neumáticos"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Sellos hidráulicos"}}
-    ]
-  }
+  openingHoursSpecification: horarios.flatMap((turnos, d) =>
+    turnos.map(([abre, cierra]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dias[d], opens: hora(abre), closes: hora(cierra) }))),
+  makesOffer: servicios.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.nombre, description: s.texto } })),
 };
 ---
-<!DOCTYPE html>
-<html lang="es-AR">
-<head>
-<meta charset="utf-8">
-<title>Oleohidráulica Bande, Moreno: mangueras y cilindros hidráulicos</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Armado de mangueras hidráulicas en el acto, fabricación y reparación de cilindros, sellos, criques, hidrogrúas y volcadores. Av. Libertador 2241, Moreno. WhatsApp 11-6800-0989.">
-<meta name="theme-color" content="#0C1728">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_AR">
-<meta property="og:title" content="Oleohidráulica Bande, taller en Moreno">
-<meta property="og:description" content="Mangueras hidráulicas en el acto y reparación de cilindros. Av. Libertador 2241, Moreno.">
-<link rel="canonical" href={url}>
-<meta property="og:url" content={url}>
-<meta property="og:image" content={imagen}>
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script is:inline type="application/ld+json" set:html={JSON.stringify(negocio)} />
-<style is:inline>
-@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(/fonts/barlow-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(/fonts/barlow-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
-:root{color-scheme:light;--noche:#0C1728;--amarillo:#E4B71F;--gris:#D9D9D9;--claro:#EFEFEC;--gut:max(20px,calc((100vw - 1200px)/2))}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--noche);font:400 17px/1.5 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-bottom:64px}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;margin:0;text-wrap:balance}
-h1{font-size:clamp(42px,11.4vw,76px);line-height:.96;letter-spacing:-.01em}
-h2{font-size:clamp(34px,8vw,54px);line-height:1}
-h3{font-size:26px;line-height:1.1}
-p{margin:0;max-width:60ch}
-a{color:inherit}
-img{display:block;width:100%;height:100%;object-fit:cover}
-:focus-visible{outline:3px solid #1B62C4;outline-offset:3px}
-.oscuro :focus-visible{outline-color:#fff}
-section{padding:56px var(--gut)}
-.oscuro{background:var(--noche);color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border:2px solid var(--noche);background:var(--noche);color:#fff;font-weight:600;font-size:18px;line-height:1.2;text-decoration:none}
-.btn:hover{background:#1c2c47}
-.btn.linea{background:none;color:inherit;border-color:currentColor}
-.btn.linea:hover{background:rgba(12,23,40,.1)}
-.oscuro .btn{background:var(--amarillo);border-color:var(--amarillo);color:var(--noche)}
-.oscuro .btn:hover{background:#f0c738}
-.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
-.fila{display:flex;flex-wrap:wrap;gap:12px}
-figure{margin:0;background:var(--gris)}
-
-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px var(--gut)}
-header img{width:142px;height:auto}
-header nav{display:none}
-header>a:last-child{font-weight:600;font-size:18px;white-space:nowrap;text-decoration:none;padding:12px 0}
-
-.hero{background:var(--amarillo);padding:0;display:grid}
-.hero>div{padding:30px var(--gut) 34px;display:grid;gap:18px;align-content:center;justify-items:start}
-.hero p{font-size:19px;line-height:1.42;max-width:44ch}
-.hero .fila{width:100%}
-.hero .btn{flex:1 1 auto}
-.hero figure{height:min(62vw,340px)}
-#estado{font-weight:600;font-size:16px;display:flex;align-items:center;gap:9px}
-#estado i{width:11px;height:11px;border-radius:50%;border:2px solid var(--noche);flex:none}
-#estado.abierto i{background:var(--noche)}
-
-.cabeza{display:grid;gap:14px}
-.goma{margin:36px calc(var(--gut)*-1) 0 0;display:flex;align-items:center}
-.goma svg{width:112px;height:80px;flex:none}
-.goma div{flex:1;height:62px;display:flex;align-items:center;gap:.5em;overflow:hidden;white-space:nowrap;padding-left:14px;color:#f3f3ee;font:700 clamp(20px,5.6vw,30px)/1 "Barlow Condensed","Arial Narrow",sans-serif;background:linear-gradient(#0d0e10,#3b3e43 24%,#1b1d20 55%,#050506)}
-.goma div span{flex:none}
-.marca{display:grid;gap:18px 32px;margin:24px 0 40px}
-.marca dt{font:700 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
-.marca dd{margin:4px 0 0;max-width:42ch}
-.dos{display:grid;gap:28px}
-.dos>div{border-top:3px solid var(--noche);padding-top:16px;display:grid;gap:10px;align-content:start;justify-items:start}
-.link{font-weight:600;text-underline-offset:4px;text-decoration-thickness:2px;padding:8px 0}
-
-#cilindros{display:grid;gap:30px}
-#cilindros .txt{display:grid;gap:18px;justify-items:start;align-content:center}
-#cilindros svg.corte{width:100%;max-width:470px;height:auto;margin:auto}
-.corte .n{font:700 21px "Barlow Condensed","Arial Narrow",sans-serif;fill:#fff}
-.corte .d{font:400 14.5px Barlow,Arial,sans-serif;fill:#cdd3dc}
-.corte .g{stroke:var(--amarillo);stroke-width:1.5;fill:none}
-
-#equipos{padding-bottom:0}
-.fotos{display:grid;gap:36px;margin:30px calc(var(--gut)*-1) 0}
-.fotos figure{aspect-ratio:4/3}
-.fotos .t{padding:18px 20px 0;display:grid;gap:8px;justify-items:start}
-
-#fallas ul{list-style:none;margin:28px 0 0;padding:0}
-#fallas li{border-top:1px solid #a9aeb6;padding:18px 0;display:grid;gap:4px}
-#fallas li:last-child{border-bottom:1px solid #a9aeb6}
-
-#mostrador{background:var(--claro)}
-.items{display:grid;gap:30px;margin-top:30px}
-.items article{display:grid;gap:18px;align-items:start}
-.items article:has(figure){grid-template-columns:120px 1fr}
-.items figure{aspect-ratio:1}
-.items h3{margin-bottom:6px}
-
-#taller{background:var(--amarillo);display:grid;gap:34px}
-#taller .dir{display:grid;gap:18px;justify-items:start;align-content:start}
-#taller .dir p{font-size:19px}
-table{border-collapse:collapse;width:100%;font-size:18px;font-variant-numeric:tabular-nums}
-caption{text-align:left;font:700 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;padding-bottom:10px}
-th,td{text-align:left;vertical-align:top;padding:11px 0;border-top:1px solid rgba(12,23,40,.4);font-weight:400}
-td{text-align:right}
-tr.hoy>*{font-weight:600;border-top:3px solid var(--noche)}
-.nota{font-size:16px;margin-top:12px}
-
-footer{padding:32px var(--gut);display:grid;gap:8px;font-size:16px}
-footer img{width:170px;height:auto;margin-bottom:8px}
-
-.barra{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:1.5fr 1fr 1fr;background:var(--noche);color:#fff;border-top:1px solid #33425b;padding-bottom:env(safe-area-inset-bottom,0)}
-.barra a{min-height:63px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:17px;text-decoration:none}
-.barra a:first-child{background:var(--amarillo);color:var(--noche)}
-.barra a+a+a{border-left:1px solid #33425b}
-.barra svg{width:22px;height:22px;fill:currentColor}
-
-@media(min-width:700px){
-  .marca{grid-template-columns:repeat(3,1fr)}
-  .dos{grid-template-columns:1fr 1fr;gap:48px}
-  .goma svg{width:168px;height:120px}.goma div{height:93px;font-size:42px;padding-left:22px}
-  .fotos{grid-template-columns:1fr 1fr;gap:4px}
-  .fotos .t{padding:20px 24px 0}
-  .fotos>div:first-child .t{padding-left:var(--gut)}
-  #cilindros{grid-template-columns:1fr 1fr;align-items:center}
-  #fallas li{grid-template-columns:5fr 7fr;gap:32px;align-items:baseline}
-  .items{grid-template-columns:repeat(3,1fr);gap:28px}
-  .items article:has(figure){grid-template-columns:1fr}
-  .items figure{aspect-ratio:4/3}
-  #taller{grid-template-columns:1.1fr 1fr;gap:64px}
-}
-@media(min-width:960px){
-  body{padding-bottom:0}.barra{display:none}
-  section{padding-block:84px}
-  header nav{display:flex;gap:28px;margin-left:auto;margin-right:20px}
-  header nav a{text-decoration:none;padding:12px 0}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
-  .hero{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:min(640px,82vh)}
-  .hero>div{padding-right:56px;gap:24px}
-  .hero .btn{flex:none}
-  .hero figure{height:auto;position:relative}.hero figure img{position:absolute;inset:0}
-  .hero h1{font-size:clamp(56px,5.9vw,84px)}
-  .cabeza{grid-template-columns:1.15fr 1fr;gap:56px;align-items:end}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
-
-<header class="oscuro">
-  <a href="#inicio"><img src="/img/logo.webp" width="528" height="216" alt="Oleohidráulica Bande"></a>
-  <nav aria-label="Secciones">
-    <a href="#mangueras">Mangueras</a>
-    <a href="#cilindros">Cilindros</a>
-    <a href="#equipos">Equipos</a>
-    <a href="#mostrador">Accesorios y sellos</a>
-    <a href="#taller">Horarios</a>
-  </nav>
-  <a href="tel:+5491168000989">11-6800-0989</a>
-</header>
-
-<main>
-<section class="hero" id="inicio">
-  <div>
-    <h1>Mangueras hidráulicas en el acto y reparación de cilindros en Moreno</h1>
-    <p>Traé la manguera, el cilindro o el crique al taller de Av. Libertador 2241. Si no sabés qué pieza es, mandanos una foto por WhatsApp.</p>
-    <div class="fila">
-      <a class="btn" href="https://wa.me/5491168000989?text=Hola%2C%20necesito%20hacer%20una%20consulta."><svg aria-hidden="true"><use href="#wa"/></svg>Escribir por WhatsApp</a>
-      <a class="btn linea" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Libertador+2241%2C+Moreno%2C+Buenos+Aires">Cómo llegar</a>
-    </div>
-    <p id="estado"><i></i><span>Lunes a viernes de 8:30 a 12 y de 14 a 17. Sábados de 8:30 a 12.</span></p>
-  </div>
-  <figure><img src="/img/hero.webp" srcset="/img/hero-800.webp 800w, /img/hero.webp 1500w" sizes="(min-width:960px) 50vw, 100vw" width="1500" height="1125" fetchpriority="high" alt="Mangueras con terminales prensados sobre los cilindros de una máquina amarilla"></figure>
-</section>
-
-<section id="mangueras">
-  <div class="cabeza">
-    <h2>Se reventó una manguera: traela y te llevás la nueva armada</h2>
-    <p>Armamos mangueras hidráulicas en el acto. Con la vieja en la mano copiamos el largo, la medida y los terminales. Si todavía está puesta en la máquina, fijate qué dice impreso en la goma:</p>
-  </div>
-  <div class="goma" role="img" aria-label="Manguera hidráulica con la marcación SAE 100R2AT, media pulgada, 4000 PSI">
-    <svg viewBox="0 0 168 120" aria-hidden="true">
-      <defs>
-        <linearGradient id="ac" x2="0" y2="1"><stop stop-color="#777d85"/><stop offset=".25" stop-color="#f4f5f6"/><stop offset=".6" stop-color="#a3a8af"/><stop offset="1" stop-color="#4a5058"/></linearGradient>
-      </defs>
-      <rect x="0" y="38" width="20" height="44" fill="url(#ac)"/>
-      <path d="M18 14h40l6 8v76l-6 8H18l-6-8V22z" fill="url(#ac)"/>
-      <path d="M13 42h50M13 78h50" stroke="#59606a" stroke-width="2"/>
-      <rect x="64" y="36" width="16" height="48" fill="url(#ac)"/>
-      <rect x="80" y="8" width="88" height="104" rx="4" fill="url(#ac)"/>
-      <path d="M94 9v102M108 9v102M122 9v102M136 9v102M150 9v102" stroke="#5d646e" stroke-width="3"/>
-    </svg>
-    <div aria-hidden="true"><span>SAE 100R2AT</span><span>1/2"</span><span>4000 PSI</span><span>&nbsp; SAE 100R2AT</span><span>1/2"</span><span>4000 PSI</span><span>&nbsp; SAE 100R2AT</span></div>
-  </div>
-  <dl class="marca">
-    <div><dt>SAE 100R2AT</dt><dd>El tipo de manguera. R2 quiere decir que tiene dos mallas de acero.</dd></div>
-    <div><dt>1/2"</dt><dd>El diámetro interior. Se mide por dentro, no por fuera.</dd></div>
-    <div><dt>4000 PSI</dt><dd>La presión máxima de trabajo. La nueva tiene que ser igual o mayor.</dd></div>
-  </dl>
-  <div class="dos">
-    <div>
-      <h3>Para máquinas y equipos</h3>
-      <p>Si la marcación se borró, mandanos una foto de las dos puntas, el largo total y en qué equipo va.</p>
-      <a class="link" href="https://wa.me/5491168000989?text=Hola%2C%20necesito%20armar%20una%20manguera%20hidr%C3%A1ulica.%20Te%20paso%20foto%20de%20las%20puntas%20y%20el%20largo.">Mandar foto de la manguera</a>
-    </div>
-    <div>
-      <h3>Aire acondicionado y dirección hidráulica</h3>
-      <p>Armamos mangueras de A/C y de dirección hidráulica para vehículos. Decinos marca, modelo y año.</p>
-      <a class="link" href="https://wa.me/5491168000989?text=Hola%2C%20necesito%20una%20manguera%20de%20aire%20acondicionado%20o%20direcci%C3%B3n%20hidr%C3%A1ulica.%20El%20veh%C3%ADculo%20es%3A%20">Consultar por mi vehículo</a>
-    </div>
-  </div>
-</section>
-
-<section id="cilindros" class="oscuro">
-  <div class="txt">
-    <h2>Fabricación y reparación de cilindros hidráulicos</h2>
-    <p>Cuando un cilindro pierde aceite o no sostiene la carga, casi siempre el problema está en una de estas partes. Lo desarmamos, vemos cuál es y te decimos si conviene repararlo o hacer uno nuevo.</p>
-    <p>Para uno a medida necesitamos el diámetro, la carrera y cómo va tomado en las puntas. También sirve el cilindro viejo como muestra.</p>
-    <a class="btn" href="https://wa.me/5491168000989?text=Hola%2C%20tengo%20un%20cilindro%20hidr%C3%A1ulico%20para%20reparar%20o%20fabricar.%20Te%20paso%20una%20foto."><svg aria-hidden="true"><use href="#wa"/></svg>Consultar por un cilindro</a>
-  </div>
-  <svg class="corte" viewBox="0 0 400 620" role="img" aria-label="Corte de un cilindro hidráulico: vástago, sellos del cabezal, camisa, pistón y fondo">
-    <defs>
-      <linearGradient id="cr"><stop stop-color="#737a84"/><stop offset=".3" stop-color="#fff"/><stop offset=".6" stop-color="#b5bac1"/><stop offset="1" stop-color="#565d68"/></linearGradient>
-      <linearGradient id="am"><stop stop-color="#a87f08"/><stop offset=".35" stop-color="#f6d047"/><stop offset="1" stop-color="#b48a0c"/></linearGradient>
-      <linearGradient id="oi"><stop stop-color="#6d4a0b"/><stop offset=".5" stop-color="#9a6c16"/><stop offset="1" stop-color="#5d3f09"/></linearGradient>
-    </defs>
-    <path fill-rule="evenodd" fill="url(#cr)" d="M100 8a42 42 0 0 1 24 76v14H76V84A42 42 0 0 1 100 8zm0 22a20 20 0 1 0 0 40 20 20 0 0 0 0-40z"/>
-    <rect x="54" y="216" width="92" height="290" fill="url(#oi)"/>
-    <rect x="80" y="98" width="40" height="262" fill="url(#cr)"/>
-    <path d="M36 168h44v52H36zM120 168h44v52h-44z" fill="url(#am)"/>
-    <path d="M70 176h10v9H70zM70 198h10v12H70zM120 176h10v9h-10zM120 198h10v12h-10z" fill="#0c0d0f"/>
-    <path d="M40 220h14v286H40zM146 220h14v286h-14z" fill="url(#am)"/>
-    <path d="M22 240h20v26H22zM22 462h20v26H22z" fill="url(#am)"/><path d="M22 248h32v10H22zM22 470h32v10H22z" fill="#6d4a0b"/>
-    <rect x="55" y="350" width="90" height="50" fill="url(#cr)"/>
-    <path d="M54 358h10v12H54zM54 380h10v12H54zM136 358h10v12h-10zM136 380h10v12h-10z" fill="#0c0d0f"/>
-    <path fill-rule="evenodd" fill="url(#am)" d="M36 506h128v32h-26a42 42 0 1 1-76 0H36zM100 550a19 19 0 1 0 0 38 19 19 0 0 0 0-38z"/>
-    <path class="g" d="M120 134h70M130 204h60M160 294h30M146 386h44M164 520h26"/>
-    <g>
-      <text class="n" x="198" y="132">Vástago</text><text class="d" x="198" y="152">Rayado o picado, gasta</text><text class="d" x="198" y="170">los sellos nuevos.</text>
-      <text class="n" x="198" y="208">Sellos del cabezal</text><text class="d" x="198" y="228">Si fallan, el aceite sale</text><text class="d" x="198" y="246">para afuera.</text>
-      <text class="n" x="198" y="300">Camisa</text><text class="d" x="198" y="320">Se marca por dentro con</text><text class="d" x="198" y="338">la suciedad del aceite.</text>
-      <text class="n" x="198" y="392">Pistón y sus sellos</text><text class="d" x="198" y="412">Si dejan pasar aceite,</text><text class="d" x="198" y="430">la carga baja sola.</text>
-      <text class="n" x="198" y="526">Fondo y ojo</text><text class="d" x="198" y="546">Con juego, el cilindro</text><text class="d" x="198" y="564">trabaja torcido.</text>
-    </g>
-  </svg>
-</section>
-
-<section id="equipos">
-  <h2>Reparamos el equipo completo</h2>
-  <div class="fotos">
-    <div>
-      <figure><img src="/img/volcador.webp" width="1200" height="900" loading="lazy" alt="Camión volcador descargando arena con la caja levantada"></figure>
-      <div class="t"><h3>Hidrogrúas, volcadores y bateas</h3>
-      <p>Equipos hidráulicos montados sobre camión. Contanos qué hace o qué dejó de hacer y coordinamos cuándo traerlo.</p>
-      <a class="link" href="https://wa.me/5491168000989?text=Hola%2C%20tengo%20un%20problema%20con%20una%20hidrogr%C3%BAa%2C%20volcador%20o%20batea.%20Lo%20que%20hace%20es%3A%20">Consultar por un camión</a></div>
-    </div>
-    <div>
-      <figure><img src="/img/crique.webp" width="1200" height="900" loading="lazy" alt="Crique hidráulico para cajas de cambio y engrasador en un taller"></figure>
-      <div class="t"><h3>Criques, zorras y prensas</h3>
-      <p>Para talleres, gomerías y depósitos: criques que no levantan, zorras que se bajan y prensas que pierden presión.</p>
-      <a class="link" href="https://wa.me/5491168000989?text=Hola%2C%20tengo%20un%20crique%2C%20zorra%20o%20prensa%20para%20reparar.%20Lo%20que%20hace%20es%3A%20">Consultar por un crique o zorra</a></div>
-    </div>
-  </div>
-</section>
-
-<section id="fallas">
-  <h2>Qué le puede estar pasando</h2>
-  <ul>
-    <li><h3>El crique levanta y se baja solo</h3><p>Lo más común son sellos gastados o una válvula que no cierra. No trabajes abajo de la carga hasta repararlo.</p></li>
-    <li><h3>El cilindro está siempre mojado de aceite</h3><p>Suelen ser los sellos del cabezal. Si el vástago está rayado, hay que arreglarlo antes de cambiarlos.</p></li>
-    <li><h3>La caja del volcador sube lento o a los tirones</h3><p>Puede ser poco aceite, aire en el circuito, la bomba o el cilindro. Mirá primero el nivel del depósito.</p></li>
-    <li><h3>La manguera transpira o tiene un globo</h3><p>Está por reventar. Pará el equipo y no la toques con presión: un chorro de aceite puede atravesar la piel.</p></li>
-  </ul>
-</section>
-
-<section id="mostrador">
-  <div class="cabeza"><h2>Accesorios y sellos en el mostrador</h2><p>Traé la pieza vieja, aunque esté rota. Con la muestra es más fácil dar con la rosca y la medida.</p></div>
-  <div class="items">
-    <article><figure><img src="/img/hidraulicos.webp" width="720" height="540" loading="lazy" alt="Acoples hidráulicos de acero conectados a una máquina"></figure><div><h3>Accesorios hidráulicos</h3><p>Conexiones para unir, adaptar o cerrar líneas de alta presión.</p></div></article>
-    <article><figure><img src="/img/neumaticos.webp" width="720" height="540" loading="lazy" alt="Válvula neumática con conectores azules y tubos transparentes"></figure><div><h3>Accesorios neumáticos</h3><p>Conexiones y componentes para compresores y líneas de aire.</p></div></article>
-    <article><figure><img src="/img/sellos.webp" width="720" height="540" loading="lazy" alt="Sellos de goma negros ordenados en filas"></figure><div><h3>Sellos hidráulicos</h3><p>Para cilindros, criques y prensas. Si no tenés la medida, traé el sello usado.</p></div></article>
-  </div>
-</section>
-
-<section id="taller">
-  <div class="dir">
-    <h2>Av. Libertador 2241, Moreno</h2>
-    <p>Si venís desde lejos o con un equipo grande, escribinos antes así te esperamos.</p>
-    <div class="fila">
-      <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Libertador+2241%2C+Moreno%2C+Buenos+Aires">Cómo llegar</a>
-      <a class="btn linea" href="tel:+5491168000989">Llamar al 11-6800-0989</a>
-    </div>
-    <p><a class="link" href="mailto:oleohidraulicabande@gmail.com">oleohidraulicabande@gmail.com</a></p>
-  </div>
-  <div>
-    <table>
-      <caption>Horarios</caption>
-      <tr data-d="1 2 3 4 5"><th scope="row">Lunes a viernes</th><td>8:30 a 12:00<br>14:00 a 17:00</td></tr>
-      <tr data-d="6"><th scope="row">Sábados</th><td>8:30 a 12:00</td></tr>
-      <tr data-d="0"><th scope="row">Domingos</th><td>Cerrado</td></tr>
-    </table>
-    <p class="nota">En feriados, consultá por WhatsApp antes de venir.</p>
-  </div>
-</section>
-</main>
-
-<footer class="oscuro">
-  <img src="/img/logo.webp" width="528" height="216" alt="" loading="lazy">
-  <p>Oleohidráulica Bande. Av. Libertador 2241, Moreno, provincia de Buenos Aires.</p>
-  <p>WhatsApp y teléfono: 11-6800-0989</p>
-</footer>
-
-<nav class="barra" aria-label="Contacto rápido">
-  <a href="https://wa.me/5491168000989?text=Hola%2C%20necesito%20hacer%20una%20consulta."><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
-  <a href="tel:+5491168000989">Llamar</a>
-  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Libertador+2241%2C+Moreno%2C+Buenos+Aires">Llegar</a>
-</nav>
-
-<script is:inline>
-{
-  // Muestra si el taller está abierto, siempre con la hora de Buenos Aires.
-  const turnos = {1:[[510,720],[840,1020]], 6:[[510,720]], 0:[]};
-  for (const d of [2,3,4,5]) turnos[d] = turnos[1];
-  const dias = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-  const hora = m => Math.floor(m/60) + (m%60 ? ':' + String(m%60).padStart(2,'0') : '');
-  const estado = document.getElementById('estado');
-  const ver = () => {
-    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/Buenos_Aires',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
-    const d = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), m = p.hour*60 + +p.minute;
-    const ahora = turnos[d].find(t => m >= t[0] && m < t[1]);
-    let texto;
-    if (ahora) texto = 'Abierto ahora, hasta las ' + hora(ahora[1]);
-    else {
-      const luego = turnos[d].find(t => t[0] > m);
-      if (luego) texto = 'Cerrado ahora. Abre hoy a las ' + hora(luego[0]);
-      else { let n = 1; while (!turnos[(d+n)%7].length) n++;
-        texto = 'Cerrado ahora. Abre ' + (n === 1 ? 'mañana' : 'el ' + dias[(d+n)%7]) + ' a las ' + hora(turnos[(d+n)%7][0][0]); }
-    }
-    estado.className = ahora ? 'abierto' : '';
-    estado.lastElementChild.textContent = texto;
-    for (const r of document.querySelectorAll('tr[data-d]')) r.className = r.dataset.d.split(' ').includes(String(d)) ? 'hoy' : '';
-  };
-  ver(); setInterval(ver, 60000);
-}
-</script>
-</body>
-</html>
+<Base
+  titulo="Oleohidráulica Bande en Moreno | Mangueras y cilindros hidráulicos"
+  descripcion="Armado de mangueras hidráulicas, reparación de cilindros y equipos hidráulicos en Moreno. Consultas por WhatsApp y ubicación del taller."
+  datos={datos}
+>
+  <Portada />
+  <Servicios />
+  <Mangueras />
+  <Cilindros />
+  <Equipos />
+  <Trabajos />
+  <Confianza />
+  <Problemas />
+  <Ubicacion />
+</Base>

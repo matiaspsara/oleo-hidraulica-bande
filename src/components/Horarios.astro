@@ -1,0 +1,25 @@
+---
+import { horarios } from '../config';
+const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const hora = (m: number) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+// Junta los días seguidos con el mismo horario, de lunes a domingo.
+const grupos: { dias: number[]; turnos: number[][] }[] = [];
+for (const d of [1, 2, 3, 4, 5, 6, 0]) {
+  const ultimo = grupos.at(-1);
+  if (ultimo && JSON.stringify(ultimo.turnos) === JSON.stringify(horarios[d])) ultimo.dias.push(d);
+  else grupos.push({ dias: [d], turnos: horarios[d] });
+}
+const nombre = (g: number[]) => g.length > 1 ? `${dias[g[0]]} a ${dias[g.at(-1)!].toLowerCase()}` : dias[g[0]];
+---
+<table>
+  <caption>Horarios</caption>
+  <tbody>
+    {grupos.map((g) => (
+      <tr data-d={g.dias.join(' ')}>
+        <th scope="row">{nombre(g.dias)}</th>
+        <td>{g.turnos.length ? g.turnos.map(([a, b]) => <span>{hora(a)} a {hora(b)}</span>) : 'Cerrado'}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+<p class="nota">En feriados, consultá por WhatsApp antes de venir.</p>

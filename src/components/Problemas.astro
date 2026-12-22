@@ -1,0 +1,19 @@
+---
+const problemas = [
+  ['El crique levanta y se baja solo', 'Puede haber un sello gastado o una válvula que no cierra bien. Dejá de usarlo hasta revisarlo.'],
+  ['El cilindro está mojado de aceite', 'Suele indicar una pérdida en los sellos, que a veces viene de un vástago dañado. Hay que ver las dos cosas.'],
+  ['La caja del volcador sube lento', 'Puede ser poco aceite, aire en el circuito, la bomba o el cilindro. No la fuerces con carga.'],
+  ['La manguera tiene un globo', 'La estructura interna está dañada y puede reventar. Pará el equipo y no la toques.'],
+  ['La manguera pierde aceite', 'Puede ser la goma, el terminal o la conexión. No busques la pérdida con la mano: el aceite a presión puede atravesar la piel.'],
+  ['El equipo perdió fuerza', 'Puede faltar presión por la bomba, una válvula o una fuga interna. Hace falta medir para saberlo.'],
+];
+---
+<section id="problemas" class="gris">
+  <h2>Problemas frecuentes</h2>
+  <dl class="problemas">{problemas.map(([titulo, texto]) => <div><dt>{titulo}</dt><dd>{texto}</dd></div>)}</dl>
+  <div class="seguridad">
+    <h3>Antes que nada, cuidate</h3>
+    <p>Una manguera con globos, daños visibles o pérdidas es un riesgo. Detené el equipo y no manipules líneas con presión. Nunca trabajes debajo de una carga sostenida solo por un sistema hidráulico.</p>
+  </div>
+  <p class="nota">Esta información es orientativa y no reemplaza la revisión del equipo.</p>
+</section>

@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/marca/logo.webp';
+import BotonWA from './BotonWA.astro';
+import { secciones } from '../data/secciones';
+import { negocio, GOOGLE_MAPS_URL } from '../config';
+---
+<footer class="oscuro">
+  <div>
+    <Image src={logo} alt="Oleohidráulica Bande" width={264} densities={[1, 2]} />
+    <address>
+      {negocio.calle}, {negocio.localidad}, {negocio.provincia}, {negocio.pais}<br>
+      <a href={`tel:${negocio.telefonoLink}`} data-evento="clic_llamar" data-detalle="pie">{negocio.telefono}</a><br>
+      <a href={`mailto:${negocio.email}`} data-evento="clic_email">{negocio.email}</a>
+    </address>
+  </div>
+  <div>
+    <h2>Horarios</h2>
+    <p>Lunes a viernes de 8:30 a 12:00 y de 14:00 a 17:00.<br>Sábados de 8:30 a 12:00.<br>Domingos cerrado.</p>
+    <p class="pie-links">
+      <BotonWA clase="" icono={false}>WhatsApp</BotonWA>
+      <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener" data-evento="clic_ficha_google">Google Maps</a>
+    </p>
+  </div>
+  <nav aria-label="Secciones, pie de página">
+    <h2>En esta página</h2>
+    {secciones.map(([nombre, href]) => <a href={href}>{nombre}</a>)}
+  </nav>
+</footer>
