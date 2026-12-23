@@ -48,6 +48,8 @@ const e3 = await getImage({ src: emblema, width: 132, height: 132, format: 'webp
     position: sticky;
     top: 0;
     z-index: 50;
+    /* Zona segura superior (0 en Safari normal): el héroe la descuenta de su alto. */
+    padding-top: env(safe-area-inset-top, 0px);
     background: var(--navy);
     /* Línea inferior como sombra para no sumar alto (máximo 56px en celular). */
     box-shadow: 0 1px 0 rgba(217, 217, 217, 0.14);
