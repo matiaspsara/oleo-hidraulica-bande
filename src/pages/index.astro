@@ -1,58 +1,60 @@
 ---
 import Base from '../layouts/Base.astro';
-import Portada from '../components/Portada.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
 import Servicios from '../components/Servicios.astro';
-import Mangueras from '../components/Mangueras.astro';
-import Cilindros from '../components/Cilindros.astro';
-import Equipos from '../components/Equipos.astro';
-import Trabajos from '../components/Trabajos.astro';
-import Confianza from '../components/Confianza.astro';
-import Problemas from '../components/Problemas.astro';
-import Ubicacion from '../components/Ubicacion.astro';
-import { servicios } from '../data/servicios';
-import { negocio, horarios, GOOGLE_MAPS_URL } from '../config';
+import ComoPedir from '../components/ComoPedir.astro';
+import Taller from '../components/Taller.astro';
+import Horarios from '../components/Horarios.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import BarraMovil from '../components/BarraMovil.astro';
+import { variantesHero, MEDIA_ESCRITORIO } from '../lib/fotos';
+import { localBusiness } from '../lib/schema';
 
-const url = new URL('/', Astro.site).href;
-const dias = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const hora = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-
-// Sin puntuaciones ni reseñas: solo se agregan si existen y se pueden respaldar.
-const datos = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': `${url}#negocio`,
-  name: negocio.nombre,
-  url,
-  image: new URL('/og-image.jpg', Astro.site).href,
-  logo: new URL('/icon-512.png', Astro.site).href,
-  telephone: negocio.telefonoLink,
-  email: negocio.email,
-  hasMap: GOOGLE_MAPS_URL,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: negocio.calle,
-    addressLocality: negocio.localidad,
-    addressRegion: negocio.provincia,
-    postalCode: negocio.codigoPostal,
-    addressCountry: 'AR',
-  },
-  openingHoursSpecification: horarios.flatMap((turnos, d) =>
-    turnos.map(([abre, cierra]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dias[d], opens: hora(abre), closes: hora(cierra) }))),
-  makesOffer: servicios.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.nombre, description: s.texto } })),
-};
+const hero = await variantesHero();
+const avif = (vs: typeof hero.movil) => vs.find((v) => v.formato === 'avif')!;
 ---
+
 <Base
-  titulo="Oleohidráulica Bande en Moreno | Mangueras y cilindros hidráulicos"
-  descripcion="Armado de mangueras hidráulicas, reparación de cilindros y equipos hidráulicos en Moreno. Consultas por WhatsApp y ubicación del taller."
-  datos={datos}
+  titulo="Mangueras y Cilindros Hidráulicos en Moreno | Bande"
+  descripcion="Armado de mangueras hidráulicas en el acto y reparación de cilindros, criques e hidrogrúas en Moreno. Av. Libertador 2241. WhatsApp 11-6800-0989."
+  ruta="/"
+  jsonLd={localBusiness()}
 >
-  <Portada />
-  <Servicios />
-  <Mangueras />
-  <Cilindros />
-  <Equipos />
-  <Trabajos />
-  <Confianza />
-  <Problemas />
-  <Ubicacion />
+  <Fragment slot="head">
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset={avif(hero.movil).srcset}
+      imagesizes="100vw"
+      media="(max-width: 767px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset={avif(hero.escritorio).srcset}
+      imagesizes="100vw"
+      media={MEDIA_ESCRITORIO}
+      fetchpriority="high"
+    />
+  </Fragment>
+  <Header />
+  <main id="contenido" tabindex="-1">
+    <Hero movil={hero.movil} escritorio={hero.escritorio} />
+    <Servicios />
+    <ComoPedir />
+    <Taller />
+    <Horarios />
+    <Faq />
+  </main>
+  <Footer />
+  <BarraMovil />
 </Base>
+
+<script>
+  import '../scripts/main.ts';
+</script>

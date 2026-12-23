@@ -1,11 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
-import BotonWA from '../components/BotonWA.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icono from '../components/Icono.astro';
+import { NEGOCIO } from '../data/negocio';
+import { linkTel, linkWhatsApp } from '../lib/links';
 ---
-<Base titulo="Página no encontrada | Oleohidráulica Bande" descripcion="Esta página no existe." indexar={false}>
-  <section class="vacia">
-    <h1>Esta página no existe</h1>
-    <p>Puede que el enlace esté mal escrito. Desde el inicio llegás a todos los servicios.</p>
-    <div class="fila"><a class="btn" href="/">Ir al inicio</a><BotonWA clase="btn linea">Consultar por WhatsApp</BotonWA></div>
-  </section>
+
+<Base titulo={`Página no encontrada | ${NEGOCIO.nombre}`} descripcion="Esta página no existe. Escribinos por WhatsApp o llamanos.">
+  <Header inicio={false} />
+  <main id="contenido" tabindex="-1" class="seccion">
+    <div class="contenedor no-encontrada">
+      <h1 class="titulo-seccion">No encontramos esta página</h1>
+      <p>Puede que el enlace esté mal escrito. Si necesitás una manguera, un cilindro o una reparación, escribinos o llamanos.</p>
+      <div class="botones">
+        <a class="boton boton--primario" href={linkWhatsApp()} data-event="whatsapp:404">
+          <Icono nombre="whatsapp" size={22} /> Consultar por WhatsApp
+        </a>
+        <a class="boton boton--secundario" href={linkTel} data-event="llamar:404">
+          <Icono nombre="telefono" size={20} /> Llamar al {NEGOCIO.telefonoVisible}
+        </a>
+        <a class="boton boton--secundario" href="/">Ir al inicio</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
 </Base>
+
+<style>
+  .no-encontrada p {
+    margin-top: 20px;
+    max-width: 52ch;
+  }
+  .botones {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  :global(body) {
+    padding-bottom: 0;
+  }
+</style>

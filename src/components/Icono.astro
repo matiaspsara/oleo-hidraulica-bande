@@ -1,0 +1,138 @@
+---
+// Set de íconos de línea propio (servicios) y de contacto. Siempre decorativos.
+export type NombreIcono =
+  | 'manguera'
+  | 'cilindro'
+  | 'grua'
+  | 'crique'
+  | 'manguera-ac'
+  | 'sello'
+  | 'conexion'
+  | 'neumatico'
+  | 'whatsapp'
+  | 'telefono'
+  | 'mapa'
+  | 'reloj'
+  | 'email';
+
+interface Props {
+  nombre: NombreIcono;
+  size?: number;
+  class?: string;
+}
+const { nombre, size = 24, class: clase } = Astro.props;
+const relleno = nombre === 'whatsapp';
+---
+
+{
+  relleno ? (
+    <svg class={clase} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.41Z" />
+    </svg>
+  ) : (
+    <svg
+      class={clase}
+      width={size}
+      height={size}
+      viewBox="0 0 48 48"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {nombre === 'manguera' && (
+        <>
+          <path d="M12 14c0 10 24 6 24 18" />
+          <path d="M16.5 14c0 6 24 3 24 18" />
+          <path d="M9 6h10v8H9zM10.5 3h7v3h-7z" />
+          <path d="M33 32h10v8H33zM34.5 40h7v4h-7z" />
+        </>
+      )}
+      {nombre === 'cilindro' && (
+        <>
+          <rect x="9" y="17" width="20" height="14" rx="2" />
+          <path d="M29 20h3v8h-3M32 22.5h8v3h-8" />
+          <circle cx="5.5" cy="24" r="3.5" />
+          <circle cx="43" cy="24" r="3" />
+          <path d="M14 17v-4h4v4M24 17v-4h4v4" />
+        </>
+      )}
+      {nombre === 'grua' && (
+        <>
+          <path d="M3 36V27h15V20h9l5 7h13v9" />
+          <path d="M3 36h42" />
+          <circle cx="11" cy="38" r="3" />
+          <circle cx="36" cy="38" r="3" />
+          <path d="M15 20l7-12h3l17 8" />
+          <path d="M42 16v8M40 24h4" />
+          <path d="M12 27l-2-7h8" />
+        </>
+      )}
+      {nombre === 'crique' && (
+        <>
+          <path d="M6 34l3-5h29l2 2v4H6" />
+          <circle cx="10" cy="38" r="2.5" />
+          <circle cx="35" cy="38" r="3" />
+          <path d="M33 29L14 20l-1.5 3L31 31" />
+          <path d="M9 16h8M13 16v4" />
+          <path d="M37 29l7-17" />
+        </>
+      )}
+      {nombre === 'manguera-ac' && (
+        <>
+          <path d="M8 40c0-10 6-14 14-14s12-4 12-12" />
+          <path d="M4 38h8v6H4zM30 8h8v6h-8z" />
+          <path d="M36 26v14M30 29.5l12 7M42 29.5l-12 7" />
+        </>
+      )}
+      {nombre === 'sello' && (
+        <>
+          <ellipse cx="24" cy="18" rx="17" ry="8" />
+          <ellipse cx="24" cy="18" rx="9" ry="4" />
+          <path d="M7 18v10c0 4.4 7.6 8 17 8s17-3.6 17-8V18" />
+          <path d="M15 21v9M33 21v9" />
+        </>
+      )}
+      {nombre === 'conexion' && (
+        <>
+          <path d="M17 4h14v9H17z" />
+          <path d="M14 13h20l-3 8H17z" />
+          <path d="M19 21h10v6H19z" />
+          <path d="M18 27h12v15H18zM18 31h12M18 35h12M18 39h12" />
+        </>
+      )}
+      {nombre === 'neumatico' && (
+        <>
+          <circle cx="24" cy="15" r="9" />
+          <path d="M24 15l4-4M24 6v2" />
+          <path d="M20 24h8v5h-8zM17 29h14v6H17z" />
+          <path d="M4 32h13M31 32h13M21 35v7h6v-7" />
+        </>
+      )}
+      {nombre === 'telefono' && (
+        <path d="M13.5 5.5l5 1 2 8-4 3a24 24 0 0 0 14 14l3-4 8 2 1 5a4 4 0 0 1-4.5 4C21 37 11 27 9.5 10a4 4 0 0 1 4-4.5z" />
+      )}
+      {nombre === 'mapa' && (
+        <>
+          <path d="M24 44s-14-13-14-24a14 14 0 0 1 28 0c0 11-14 24-14 24z" />
+          <circle cx="24" cy="20" r="5" />
+        </>
+      )}
+      {nombre === 'reloj' && (
+        <>
+          <circle cx="24" cy="24" r="18" />
+          <path d="M24 13v11l7 5" />
+        </>
+      )}
+      {nombre === 'email' && (
+        <>
+          <rect x="5" y="10" width="38" height="28" rx="3" />
+          <path d="M6 12l18 14 18-14" />
+        </>
+      )}
+    </svg>
+  )
+}

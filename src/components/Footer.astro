@@ -1,0 +1,79 @@
+---
+import { NEGOCIO, HORARIO_VISIBLE } from '../data/negocio';
+import { linkEmail, linkTel } from '../lib/links';
+---
+
+<footer class="footer">
+  <div class="contenedor footer__grilla">
+    <div>
+      <p class="footer__nombre">{NEGOCIO.nombre}</p>
+      <address>
+        {NEGOCIO.direccion.calle}, {NEGOCIO.direccion.localidad}<br />
+        {NEGOCIO.direccion.provincia}, {NEGOCIO.direccion.pais}
+      </address>
+    </div>
+    <ul class="footer__lista" role="list">
+      <li><a href={linkTel} data-event="llamar:footer">{NEGOCIO.telefonoVisible}</a></li>
+      <li><a href={linkEmail} data-event="email:footer">{NEGOCIO.email}</a></li>
+    </ul>
+    <ul class="footer__lista" role="list">
+      {
+        HORARIO_VISIBLE.map((f) => (
+          <li>
+            <strong>{f.dias}:</strong> {f.tramos.length ? f.tramos.join(' y ') : 'cerrado'}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--navy-deep);
+    color: var(--steel);
+    padding-block: 40px;
+    border-top: 3px solid var(--yellow);
+    font-size: 1rem;
+  }
+  .footer__grilla {
+    display: grid;
+    gap: 20px;
+  }
+  .footer__nombre {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  address {
+    font-style: normal;
+    margin-top: 6px;
+  }
+  .footer__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+  }
+  .footer__lista a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    overflow-wrap: anywhere;
+    color: var(--white);
+  }
+  strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+  @media (min-width: 768px) {
+    .footer__grilla {
+      grid-template-columns: 1.2fr 1fr 1.3fr;
+      gap: 32px;
+      align-items: start;
+    }
+  }
+</style>

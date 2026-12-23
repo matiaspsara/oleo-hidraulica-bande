@@ -1,58 +1,97 @@
-# Landing de Oleohidráulica Bande
+# Oleo Hidráulica Bande: landing page
 
-Sitio de una página hecho con [Astro](https://docs.astro.build). Vercel lo publica desde `main`.
+Sitio de una sola página hecho con [Astro](https://astro.build) (salida estática, TypeScript, CSS puro). Sin frameworks de interfaz y con un único script chico (estado "abierto ahora", barra móvil y eventos). La página funciona completa con JavaScript desactivado.
 
-| Comando | Qué hace |
+## Correr y compilar
+
+Requiere Node 22.23 o superior (probado con Node 24).
+
+```bash
+npm install
+npm run dev            # servidor local en http://localhost:4321
+npm run build          # genera dist/
+npm run preview        # sirve dist/ para revisarlo
+npm run test:horarios  # prueba la lógica de abierto/cerrado
+```
+
+El build avisa en la terminal:
+
+- **MODO DEMO activo**: mientras `DEMO` sea `true`, todas las páginas llevan `noindex` y se listan las fotos que siguen siendo de muestra.
+- **SITE_URL sigue en example.com**: hasta que se cargue el dominio real.
+
+## Publicar
+
+`dist/` es un sitio estático: sirve en cualquier hosting estático (Netlify, Cloudflare Pages, Vercel, GitHub Pages, un hosting común por FTP).
+
+- Comando de build: `npm run build`
+- Carpeta a publicar: `dist`
+- Variables opcionales: `SITE_URL=https://dominio-real` y `DEMO=false` (también se pueden fijar en `src/config.ts`).
+
+El 404 está en `dist/404.html`. La mayoría de los hostings lo toman solos.
+
+## Dónde cambiar cada cosa
+
+| Qué | Archivo |
 |---|---|
-| `npm install` | Instala las dependencias |
-| `npm run dev` | Abre el sitio en `localhost:4321` |
-| `npm run build` | Genera el sitio en `dist/` |
+| Nombre, teléfono, email, dirección | `src/data/negocio.ts` → `NEGOCIO` |
+| Horarios (lógica de abierto/cerrado y JSON-LD) | `src/data/negocio.ts` → `HORARIO` |
+| Horarios como se muestran en la página | `src/data/negocio.ts` → `HORARIO_VISIBLE` y `HORARIO_RESUMEN` |
+| Servicios: títulos, textos, mensajes de WhatsApp, orden | `src/data/negocio.ts` → `SERVICIOS` |
+| Preguntas frecuentes | `src/data/negocio.ts` → `PREGUNTAS` |
+| Modo demo, dominio, tratamiento de color de fotos | `src/config.ts` → `DEMO`, `SITE_URL`, `TRATAR_FOTOS` |
+| Datos de cada foto (alt, recorte, fuente) | `src/data/fotos.ts` |
+| Colores y tipografía | `src/styles/global.css` (variables en `:root`) |
 
-## Dónde se cambia cada cosa
+Los links de WhatsApp, teléfono, mapa y email, el pie de página y los datos estructurados (JSON-LD) salen de esos archivos: si cambia el teléfono, se cambia en un solo lugar.
 
-| Qué | Dónde |
-|---|---|
-| Teléfono, dirección, mensajes de WhatsApp y enlaces de Google (cómo llegar, ficha y reseñas) | `src/config.ts` |
-| Horarios de la tabla, del cartel "Abierto ahora" y de Google | `horarios` en `src/config.ts`. El texto de la portada y el del pie se cambian en `Portada.astro` y `Pie.astro` |
-| Fotos y galería de trabajos | `src/data/fotos.ts` |
-| Tarjetas de servicios | `src/data/servicios.ts` |
-| Textos de cada sección | `src/components/` |
-| Dominio | `site` en `astro.config.mjs` |
+Si cambian los horarios, actualizá `HORARIO`, `HORARIO_VISIBLE`, `HORARIO_RESUMEN` y la respuesta de los sábados en `PREGUNTAS`, y corré `npm run test:horarios` (los casos esperados están en `scripts/test-horarios.ts`).
 
-### Cambiar una foto
+## Analítica
 
-1. Guardar el archivo en `src/assets/fotos/`, en JPG y con 1400 px de ancho o más.
-2. Cambiar el `import` y el texto `alt` en `src/data/fotos.ts`.
+Los links de contacto llevan `data-event="accion:seccion[:servicio]"`, por ejemplo `whatsapp:servicios:mangueras-hidraulicas`. El script los reenvía a Google Analytics (`gtag`), Plausible o Google Tag Manager (`dataLayer`) si alguno está instalado. Si no hay ninguno, no hace nada. El sitio no instala analítica ni cookies.
 
-Usar solo fotos propias del taller. Si se ve una etiqueta, una patente o la marca de otro fabricante, recortarla antes: los recortes están en `src/assets/fotos/recortes/`.
+## Cambiar las fotos
 
-Astro genera los tamaños y el formato WebP. Para sumar un trabajo a la galería, agregar una línea a `trabajos`.
+Las siete fotos actuales son **de muestra** (fotos libres de Pexels y dos ilustraciones). Se reemplazan sin tocar código.
 
-### Botón de reseñas
+| Archivo | Dónde va | Qué tiene que mostrar |
+|---|---|---|
+| `hero` | Arriba de todo | Mangueras o un cilindro de cerca, con fondo oscuro |
+| `mangueras` | Servicio de mangueras | Mangueras hidráulicas con terminales prensados |
+| `cilindros` | Servicio de cilindros | Un cilindro hidráulico en el banco o en una máquina |
+| `hidrogruas` | Servicio de hidrogrúas y volcadores | Una hidrogrúa o un volcador |
+| `criques` | Servicio de criques y prensas | Un crique, una zorra o una prensa |
+| `taller-1` | El taller | El interior del taller, sin carteles |
+| `taller-2` | El taller | Herramientas, piezas o manos trabajando el metal |
 
-Pegar en `GOOGLE_REVIEW_URL` (`src/config.ts`) el enlace que da el Perfil de Empresa en "Pedir reseñas". Mientras esté vacío, el botón no aparece. No usar el enlace de Maps.
+Pasos:
 
-### Datos por confirmar
+1. Sacá la foto con el celular, apaisada y con buena luz.
+2. Guardala en `src/assets/fotos/` con el nombre del espacio y la extensión que tenga: `mangueras.jpg`, `hero.jpeg`, `taller-1.png` o `.webp`. **Borrá la foto vieja de ese espacio**: si hay dos archivos con el mismo nombre, el build se frena y avisa.
+3. No hace falta achicarla ni girarla: el build recorta, achica y convierte solo, y respeta la rotación del celular.
+4. Las fotos de iPhone en **HEIC no sirven**. Exportalas como JPG primero (en el iPhone: Ajustes > Cámara > Formatos > "Más compatible", o compartila por WhatsApp o mail, que la convierte).
+5. En `src/data/fotos.ts`, en ese espacio: cambiá `alt` por lo que se ve en la foto, poné `demo: false` y actualizá `fuente` y `licencia` (por ejemplo "Foto del taller" y "Propia"). Si el recorte corta algo importante, cambiá `foco` (`'top'`, `'bottom'`, `'left'`, `'right'`, etc.).
+6. Corré `npm run build` y revisá cómo quedó.
+7. Con las siete reemplazadas, poné `DEMO = false` en `src/config.ts` (o `DEMO=false npm run build`). Si queda alguna foto de muestra, el build falla y dice cuál.
+8. Con fotos reales podés apagar el filtro de color común: `TRATAR_FOTOS = false` en `src/config.ts`.
 
-En `porConfirmar` (`src/config.ts`) hay lugar para experiencia, equipo, taller, garantía y clientes. Cada uno se muestra recién cuando se completa.
+Para sumar una tercera o cuarta foto del taller: agregá `'taller-3'` a `SLOTS` y sus datos a `FOTOS` en `src/data/fotos.ts`, y poné el archivo `taller-3.jpg`. La grilla se acomoda sola.
 
-## Dominio propio
+## Estructura
 
-1. En Vercel, abrir el proyecto y agregar el dominio en Settings > Domains.
-2. Cargar en el proveedor del dominio los registros DNS que indica Vercel.
-3. Cambiar `site` en `astro.config.mjs`. De ahí salen la URL canónica, el sitemap, `robots.txt`, los datos estructurados y la imagen para compartir.
-4. Actualizar el sitio web en el Perfil de Empresa y sumar el dominio en Search Console.
-
-## Medición
-
-**Google Analytics 4:** crear una propiedad y un flujo web en [analytics.google.com](https://analytics.google.com), y pegar el ID (`G-...`) en `GA4_ID`. Sin ID no se carga ningún script. Las señales publicitarias quedan desactivadas.
-
-| Evento | Cuándo se envía |
-|---|---|
-| `clic_whatsapp` | Clic en WhatsApp. `detalle` dice el servicio y `seccion`, desde dónde |
-| `clic_llamar` | Clic en el teléfono |
-| `clic_como_llegar` | Clic en "Cómo llegar" |
-| `clic_ficha_google` | Clic en "Ver ficha en Google" |
-| `ver_seccion` | Primera vez que la persona llega a cada sección |
-
-**Search Console:** agregar el sitio en [search.google.com/search-console](https://search.google.com/search-console), verificarlo y enviar `sitemap-index.xml`.
+```
+src/
+  config.ts              DEMO, SITE_URL, TRATAR_FOTOS
+  data/negocio.ts        datos del negocio (única fuente de verdad)
+  data/fotos.ts          datos de las fotos
+  assets/fotos/          las siete fotos (por nombre de archivo)
+  assets/marca/          emblema recortado del logo
+  components/            Header, Hero, Servicios, ComoPedir, Taller, Horarios, Faq, Footer, BarraMovil, Foto, Icono
+  layouts/Base.astro     <head>, SEO, Open Graph, JSON-LD
+  lib/                   links, horario, fotos, JSON-LD, validación de fotos
+  scripts/main.ts        el único JavaScript del navegador
+  pages/                 index, 404, robots.txt
+public/                  favicons, manifest, fuentes, imagen para compartir
+brand/                   archivos originales (logo, folleto, ilustraciones SVG de muestra)
+scripts/test-horarios.ts prueba de abierto/cerrado
+```
