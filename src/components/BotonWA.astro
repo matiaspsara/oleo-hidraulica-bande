@@ -1,6 +1,0 @@
----
-import { linkWhatsApp, type Mensaje } from '../config';
-interface Props { mensaje?: Mensaje; clase?: string; icono?: boolean }
-const { mensaje = 'general', clase = 'btn', icono = true } = Astro.props;
----
-<a class={clase} href={linkWhatsApp(mensaje)} target="_blank" rel="noopener" data-evento="clic_whatsapp" data-detalle={mensaje}>{icono && <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa" /></svg>}<slot /></a>

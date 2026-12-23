@@ -1,0 +1,80 @@
+---
+import { linkWhatsApp } from '../lib/links';
+import Icono from './Icono.astro';
+
+const pasos = [
+  'Sacale una foto a la pieza o al equipo.',
+  'Contanos qué le pasa y, si las tenés, pasanos las medidas.',
+  'Mandala por WhatsApp o traela al taller.',
+];
+---
+
+<section class="seccion seccion--profunda" aria-labelledby="pedir-titulo">
+  <div class="contenedor pedir">
+    <h2 class="titulo-seccion" id="pedir-titulo">Mandanos una foto y te respondemos</h2>
+    <ol class="pasos" role="list">
+      {
+        pasos.map((p, i) => (
+          <li>
+            <span class="pasos__num" aria-hidden="true">{i + 1}</span>
+            <p>{p}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <a class="boton boton--primario" href={linkWhatsApp()} data-event="whatsapp:como-pedir">
+      <Icono nombre="whatsapp" size={22} />
+      Consultar por WhatsApp
+    </a>
+  </div>
+</section>
+
+<style>
+  .pasos {
+    list-style: none;
+    margin: 32px 0;
+    padding: 0;
+    display: grid;
+    gap: 20px;
+    counter-reset: paso;
+  }
+  .pasos li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .pasos__num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--yellow);
+    color: var(--yellow);
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.625rem;
+    line-height: 1;
+  }
+  .pasos p {
+    padding-top: 10px;
+    font-size: 1.125rem;
+  }
+  @media (min-width: 768px) {
+    .pasos {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin: 48px 0;
+    }
+    .pasos li {
+      flex-direction: column;
+      padding-top: 20px;
+      border-top: 1px solid rgba(217, 217, 217, 0.25);
+    }
+    .pasos p {
+      padding-top: 0;
+      font-size: 1.25rem;
+    }
+  }
+</style>

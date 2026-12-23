@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+<defs>
+  <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#17263F" stroke-width="2"/></pattern>
+  <pattern id="G" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M200 0H0V200" fill="none" stroke="#1D2E4B" stroke-width="2.5"/></pattern>
+  <radialGradient id="v" cx="50%" cy="48%" r="70%"><stop offset="0" stop-color="#132341"/><stop offset="1" stop-color="#040E21"/></radialGradient>
+  <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EDF2"/><stop offset=".45" stop-color="#9AA4B2"/><stop offset="1" stop-color="#5D6878"/></linearGradient>
+  <linearGradient id="yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3CF4E"/><stop offset=".5" stop-color="#E4B71F"/><stop offset="1" stop-color="#9C7A0C"/></linearGradient>
+</defs>
+<rect width="1600" height="1200" fill="url(#v)"/>
+<rect width="1600" height="1200" fill="url(#g)" opacity=".7"/>
+<rect width="1600" height="1200" fill="url(#G)" opacity=".8"/>
+<path d="M100 905 H1500" stroke="#D9D9D9" stroke-width="3" opacity=".5" stroke-dasharray="40 14 6 14"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+  <!-- handle -->
+  <path d="M1080 700 L1430 300" stroke="#0C1728" stroke-width="40"/>
+  <path d="M1080 700 L1430 300" stroke="url(#steel)" stroke-width="30"/>
+  <path d="M1400 335 L1470 255" stroke="#1B2638" stroke-width="44"/>
+  <!-- chassis side plate -->
+  <path d="M300 770 L360 690 L1130 650 L1160 690 L1160 800 L300 810 Z" fill="url(#yel)" stroke="#0C1728" stroke-width="6"/>
+  <path d="M360 700 L1120 662" stroke="#F7DC74" stroke-width="8" opacity=".7"/>
+  <!-- pump cylinder -->
+  <rect x="930" y="560" width="110" height="170" rx="14" fill="url(#steel)" stroke="#0C1728" stroke-width="5"/>
+  <rect x="955" y="520" width="60" height="50" rx="6" fill="url(#steel)" stroke="#0C1728" stroke-width="5"/>
+  <!-- lift arm -->
+  <path d="M1000 690 L470 520 L440 575 L960 735 Z" fill="url(#yel)" stroke="#0C1728" stroke-width="6"/>
+  <circle cx="985" cy="705" r="22" fill="url(#steel)" stroke="#0C1728" stroke-width="5"/>
+  <!-- ram -->
+  
+  
+  <!-- saddle -->
+  <rect x="425" y="470" width="70" height="70" rx="6" fill="url(#steel)" stroke="#0C1728" stroke-width="5"/>
+  <path d="M380 470 Q460 440 540 470 L530 440 Q460 415 390 440 Z" fill="#C3CAD4" stroke="#0C1728" stroke-width="5"/>
+  <!-- wheels -->
+  <circle cx="1080" cy="840" r="62" fill="#1B2638" stroke="#0C1728" stroke-width="6"/>
+  <circle cx="1080" cy="840" r="30" fill="url(#steel)" stroke="#0C1728" stroke-width="5"/>
+  <circle cx="390" cy="860" r="42" fill="#1B2638" stroke="#0C1728" stroke-width="6"/>
+  <circle cx="390" cy="860" r="18" fill="url(#steel)" stroke="#0C1728" stroke-width="4"/>
+</g>
+<!-- lift arc -->
+<g fill="none" stroke="#E4B71F" stroke-width="4" opacity=".9">
+  <path d="M460 650 A 540 540 0 0 1 520 330" stroke-dasharray="12 12"/>
+  <path d="M500 345 L520 330 L527 355"/>
+  <path d="M300 980 V940 M1160 980 V940 M300 960 H1160" stroke="#D9D9D9" stroke-width="3"/>
+  <path d="M230 500 H200 M230 905 H200 M215 500 V905" stroke="#D9D9D9" stroke-width="3"/>
+</g>
+</svg>

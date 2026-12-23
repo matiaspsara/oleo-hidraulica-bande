@@ -1,0 +1,141 @@
+---
+import { getImage } from 'astro:assets';
+import emblema from '../assets/marca/emblema.png';
+import { NEGOCIO } from '../data/negocio';
+import { linkTel } from '../lib/links';
+import Icono from './Icono.astro';
+
+interface Props {
+  /** En el 404 el logo vuelve al inicio y no hay anclas. */
+  inicio?: boolean;
+}
+const { inicio = true } = Astro.props;
+const base = inicio ? '' : '/';
+
+const e1 = await getImage({ src: emblema, width: 44, height: 44, format: 'webp', quality: 80 });
+const e2 = await getImage({ src: emblema, width: 88, height: 88, format: 'webp', quality: 80 });
+const e3 = await getImage({ src: emblema, width: 132, height: 132, format: 'webp', quality: 80 });
+---
+
+<header class="header">
+  <div class="contenedor header__fila">
+    <a class="marca" href={inicio ? '#contenido' : '/'}>
+      <img
+        src={e2.src}
+        srcset={`${e1.src} 1x, ${e2.src} 2x, ${e3.src} 3x`}
+        width="44"
+        height="44"
+        alt=""
+        decoding="async"
+      />
+      <span class="marca__nombre">{NEGOCIO.nombre}</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href={`${base}#servicios`}>Servicios</a>
+      <a href={`${base}#horarios`}>Horarios</a>
+      <a href={`${base}#ubicacion`}>Ubicación</a>
+    </nav>
+    <a class="boton boton--primario header__llamar" href={linkTel} data-event="llamar:header">
+      <Icono nombre="telefono" size={20} />
+      <span class="header__llamar-corto">Llamar</span>
+      <span class="header__llamar-largo">{NEGOCIO.telefonoVisible}</span>
+    </a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--navy);
+    border-bottom: 1px solid rgba(217, 217, 217, 0.14);
+  }
+  .header__fila {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: var(--header-h);
+  }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    text-decoration: none;
+    margin-right: auto;
+    min-width: 0;
+  }
+  .marca img {
+    width: 40px;
+    height: 40px;
+    flex: none;
+  }
+  .marca__nombre {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.1875rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--white);
+  }
+  .nav {
+    display: none;
+  }
+  .header__llamar {
+    min-height: 48px;
+    padding: 8px 14px;
+    flex: none;
+    gap: 8px;
+  }
+  .header__llamar-largo {
+    display: none;
+  }
+  @media (max-width: 339px) {
+    .marca__nombre {
+      font-size: 1.0625rem;
+    }
+    .header__llamar {
+      padding-inline: 10px;
+    }
+  }
+  @media (min-width: 768px) {
+    .marca img {
+      width: 44px;
+      height: 44px;
+    }
+    .marca__nombre {
+      font-size: 1.5rem;
+    }
+    .header__llamar-corto {
+      display: none;
+    }
+    .header__llamar-largo {
+      display: inline;
+    }
+  }
+  @media (min-width: 960px) {
+    .nav {
+      display: flex;
+      gap: 4px;
+      margin-right: 12px;
+    }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding-inline: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--steel);
+    }
+    .nav a:hover {
+      color: var(--white);
+      text-decoration: underline;
+      text-decoration-color: var(--yellow);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 8px;
+    }
+  }
+</style>

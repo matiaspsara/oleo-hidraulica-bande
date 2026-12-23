@@ -1,0 +1,50 @@
+---
+import { FOTOS_TALLER } from '../data/fotos';
+import { DIRECCION_CORTA } from '../data/negocio';
+import Foto from './Foto.astro';
+---
+
+<section class="seccion seccion--gris" aria-labelledby="taller-titulo">
+  <div class="contenedor">
+    <h2 class="titulo-seccion" id="taller-titulo">El taller</h2>
+    <p class="taller__texto">Traé la pieza a {DIRECCION_CORTA}.</p>
+    <div class="taller__fotos" data-cantidad={FOTOS_TALLER.length}>
+      {
+        FOTOS_TALLER.map((slot) => (
+          <Foto
+            slot={slot}
+            sizes="(min-width: 1264px) 600px, (min-width: 768px) 50vw, calc(100vw - 32px)"
+            class="taller__foto"
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .taller__texto {
+    margin-top: 20px;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .taller__fotos {
+    margin-top: 28px;
+    display: grid;
+    gap: 16px;
+  }
+  .taller__foto {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+  }
+  @media (min-width: 768px) {
+    .taller__fotos {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    /* 3 fotos: una fila de 3. 4 fotos: 2 x 2. */
+    .taller__fotos[data-cantidad='3'] {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import { PREGUNTAS } from '../data/negocio';
+---
+
+<section class="seccion seccion--clara" aria-labelledby="faq-titulo">
+  <div class="contenedor">
+    <h2 class="titulo-seccion" id="faq-titulo">Preguntas frecuentes</h2>
+    <dl class="faq">
+      {
+        PREGUNTAS.map((q) => (
+          <div class="faq__item">
+            <dt>{q.p}</dt>
+            <dd>{q.r}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .faq {
+    margin: 32px 0 0;
+    display: grid;
+    gap: 0;
+  }
+  .faq__item {
+    padding: 20px 0;
+    border-top: 1px solid var(--steel);
+  }
+  dt {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    color: var(--navy);
+  }
+  dd {
+    margin: 8px 0 0;
+    color: var(--text-muted-light);
+  }
+  @media (min-width: 768px) {
+    .faq {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 48px;
+    }
+  }
+</style>

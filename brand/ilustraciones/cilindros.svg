@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+<defs>
+  <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#17263F" stroke-width="2"/></pattern>
+  <pattern id="G" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M200 0H0V200" fill="none" stroke="#1D2E4B" stroke-width="2.5"/></pattern>
+  <radialGradient id="v" cx="50%" cy="48%" r="70%"><stop offset="0" stop-color="#132341"/><stop offset="1" stop-color="#040E21"/></radialGradient>
+  <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EDF2"/><stop offset=".45" stop-color="#9AA4B2"/><stop offset="1" stop-color="#5D6878"/></linearGradient>
+  <linearGradient id="yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3CF4E"/><stop offset=".5" stop-color="#E4B71F"/><stop offset="1" stop-color="#9C7A0C"/></linearGradient>
+</defs>
+<rect width="1600" height="1200" fill="url(#v)"/>
+<rect width="1600" height="1200" fill="url(#g)" opacity=".7"/>
+<rect width="1600" height="1200" fill="url(#G)" opacity=".8"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+  <!-- hose loop between ports -->
+  <path d="M430 440 C430 300 520 270 640 270 L860 270 C980 270 1010 330 1010 440" fill="none" stroke="#111C2E" stroke-width="40"/>
+  <path d="M430 440 C430 300 520 270 640 270 L860 270 C980 270 1010 330 1010 440" fill="none" stroke="#2A3850" stroke-width="30"/>
+  <path d="M430 440 C430 300 520 270 640 270 L860 270 C980 270 1010 330 1010 440" fill="none" stroke="#45546E" stroke-width="4" stroke-dasharray="2 14"/>
+  <!-- rear clevis -->
+  <rect x="240" y="545" width="110" height="110" rx="10" fill="url(#steel)" stroke="#0C1728" stroke-width="5"/>
+  <circle cx="225" cy="600" r="78" fill="url(#steel)" stroke="#0C1728" stroke-width="6"/>
+  <circle cx="225" cy="600" r="32" fill="#0C1728"/>
+  <circle cx="225" cy="600" r="32" fill="none" stroke="#5D6878" stroke-width="5"/>
+  <!-- barrel -->
+  <rect x="330" y="470" width="700" height="260" rx="22" fill="url(#yel)" stroke="#0C1728" stroke-width="6"/>
+  <rect x="330" y="470" width="700" height="34" rx="16" fill="#F7DC74" opacity=".55"/>
+  <rect x="330" y="455" width="70" height="290" rx="12" fill="url(#steel)" stroke="#0C1728" stroke-width="5"/>
+  <rect x="960" y="455" width="90" height="290" rx="12" fill="url(#steel)" stroke="#0C1728" stroke-width="5"/>
+  <!-- ports -->
+  <rect x="405" y="420" width="50" height="50" fill="url(#steel)" stroke="#0C1728" stroke-width="4"/>
+  <path d="M398 420 h64 l-8 -26 h-48z" fill="#C3CAD4" stroke="#0C1728" stroke-width="4"/>
+  <rect x="985" y="420" width="50" height="40" fill="url(#steel)" stroke="#0C1728" stroke-width="4"/>
+  <path d="M978 420 h64 l-8 -26 h-48z" fill="#C3CAD4" stroke="#0C1728" stroke-width="4"/>
+  <!-- gland and rod -->
+  <rect x="1050" y="520" width="60" height="160" rx="8" fill="url(#steel)" stroke="#0C1728" stroke-width="5"/>
+  <rect x="1110" y="560" width="270" height="80" fill="url(#steel)" stroke="#0C1728" stroke-width="5"/>
+  <rect x="1110" y="568" width="270" height="16" fill="#FFFFFF" opacity=".7"/>
+  <!-- rod eye -->
+  <rect x="1360" y="555" width="60" height="90" rx="8" fill="url(#steel)" stroke="#0C1728" stroke-width="5"/>
+  <circle cx="1450" cy="600" r="72" fill="url(#steel)" stroke="#0C1728" stroke-width="6"/>
+  <circle cx="1450" cy="600" r="30" fill="#0C1728"/>
+  <circle cx="1450" cy="600" r="30" fill="none" stroke="#5D6878" stroke-width="5"/>
+</g>
+<!-- dimension lines -->
+<g stroke="#E4B71F" stroke-width="4" fill="none" opacity=".9">
+  <path d="M225 860 V820 M1450 860 V820 M225 840 H1450"/>
+  <path d="M245 828 L225 840 L245 852 M1430 828 L1450 840 L1430 852"/>
+  <path d="M330 940 V900 M1030 940 V900 M330 920 H1030" stroke="#D9D9D9" stroke-width="3"/>
+  <path d="M1110 940 V900 M1380 940 V900 M1110 920 H1380" stroke="#D9D9D9" stroke-width="3"/>
+</g>
+<g fill="none" stroke="#D9D9D9" stroke-width="3" opacity=".6">
+  <circle cx="225" cy="600" r="110" stroke-dasharray="10 12"/>
+  <circle cx="1450" cy="600" r="104" stroke-dasharray="10 12"/>
+  <path d="M120 600 H1560" stroke-dasharray="40 14 6 14"/>
+</g>
+</svg>

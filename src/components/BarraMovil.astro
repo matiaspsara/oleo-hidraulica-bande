@@ -1,0 +1,115 @@
+---
+import { linkMapa, linkTel, linkWhatsApp } from '../lib/links';
+import Icono from './Icono.astro';
+---
+
+<nav class="barra" aria-label="Contacto rápido" data-barra>
+  <a class="barra__wa" href={linkWhatsApp()} data-event="whatsapp:barra-movil">
+    <Icono nombre="whatsapp" size={22} />
+    WhatsApp
+  </a>
+  <a href={linkTel} data-event="llamar:barra-movil">
+    <Icono nombre="telefono" size={20} />
+    Llamar
+  </a>
+  <a href={linkMapa} data-event="como-llegar:barra-movil">
+    <Icono nombre="mapa" size={20} />
+    Cómo llegar
+  </a>
+</nav>
+
+<style>
+  .barra {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 8px;
+    padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom));
+    background: var(--navy-deep);
+    border-top: 1px solid rgba(217, 217, 217, 0.2);
+    transition: transform 0.2s ease;
+  }
+  .barra a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 4px 6px;
+    border-radius: var(--radius);
+    border: 2px solid var(--steel);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+  }
+  .barra a :global(svg) {
+    flex: none;
+  }
+  .barra .barra__wa {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--navy);
+    font-size: 1.0625rem;
+  }
+  /* Con JS, la barra aparece cuando los botones del héroe salen de pantalla. */
+  :global(html.js) .barra:not([data-visible]) {
+    transform: translateY(110%);
+  }
+  :global(html.js) .barra:not([data-visible]) a {
+    visibility: hidden;
+  }
+  /* Sin JS: si el navegador soporta animaciones por scroll, la barra aparece
+     al bajar (sin soporte, queda siempre visible). */
+  @supports (animation-timeline: scroll()) {
+    :global(html:not(.js)) .barra {
+      animation-name: aparecer;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 520px;
+    }
+    @keyframes aparecer {
+      0%,
+      85% {
+        transform: translateY(110%);
+      }
+      100% {
+        transform: none;
+      }
+    }
+  }
+  /* Espacio reservado para que la barra nunca tape contenido ni el footer. */
+  :global(body) {
+    padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom));
+  }
+  @media (max-width: 399px) {
+    .barra {
+      gap: 6px;
+    }
+    .barra a :global(svg) {
+      display: none;
+    }
+    .barra .barra__wa :global(svg) {
+      display: block;
+    }
+  }
+  @media (max-width: 339px) {
+    .barra a {
+      font-size: 0.875rem;
+    }
+  }
+  @media (min-width: 768px) {
+    .barra {
+      display: none;
+    }
+    :global(body) {
+      padding-bottom: 0;
+    }
+  }
+</style>

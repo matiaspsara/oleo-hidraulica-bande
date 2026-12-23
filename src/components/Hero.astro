@@ -1,0 +1,225 @@
+---
+import { DIRECCION_CORTA, HORARIO_RESUMEN, NEGOCIO } from '../data/negocio';
+import { FOTOS } from '../data/fotos';
+import { linkTel, linkWhatsApp } from '../lib/links';
+import { MEDIA_ESCRITORIO, type Variante } from '../lib/fotos';
+import Icono from './Icono.astro';
+
+interface Props {
+  movil: Variante[];
+  escritorio: Variante[];
+}
+const { movil, escritorio } = Astro.props;
+const respaldo = movil.find((v) => v.formato === 'jpeg')!;
+---
+
+<section class="hero" aria-labelledby="hero-titulo">
+  <picture class="foto hero__foto">
+    {
+      escritorio
+        .filter((v) => v.formato !== 'jpeg')
+        .map((v) => <source media={MEDIA_ESCRITORIO} type={`image/${v.formato}`} srcset={v.srcset} sizes="100vw" />)
+    }
+    <source media={MEDIA_ESCRITORIO} srcset={escritorio.find((v) => v.formato === 'jpeg')!.srcset} sizes="100vw" />
+    {movil.filter((v) => v.formato !== 'jpeg').map((v) => <source type={`image/${v.formato}`} srcset={v.srcset} sizes="100vw" />)}
+    <img
+      src={respaldo.src}
+      srcset={respaldo.srcset}
+      sizes="100vw"
+      width="400"
+      height="300"
+      alt={FOTOS.hero.alt}
+      fetchpriority="high"
+      decoding="async"
+      style={`object-position:${FOTOS.hero.foco}`}
+    />
+  </picture>
+
+  <div class="contenedor hero__contenido">
+    <h1 id="hero-titulo">Mangueras y cilindros hidráulicos en Moreno</h1>
+    <p class="hero__texto">
+      Armamos mangueras en el acto. Fabricamos y reparamos cilindros. Arreglamos criques, prensas, hidrogrúas y
+      volcadores.
+    </p>
+    <div class="hero__botones" data-hero-botones>
+      <a class="boton boton--primario" href={linkWhatsApp()} data-event="whatsapp:hero">
+        <Icono nombre="whatsapp" size={22} />
+        Consultar por WhatsApp
+      </a>
+      <a class="boton boton--secundario" href={linkTel} data-event="llamar:hero">
+        <Icono nombre="telefono" size={20} />
+        Llamar al {NEGOCIO.telefonoVisible}
+      </a>
+    </div>
+    <div class="hero__estado">
+      <p class="estado">
+        <span class="estado__punto" aria-hidden="true"></span>
+        <span data-estado>Horario de atención</span>
+      </p>
+      <p class="hero__dato">
+        <Icono nombre="reloj" size={18} />
+        <span>
+          <span class="nowrap">{HORARIO_RESUMEN[0]}</span><span class="sep" aria-hidden="true"> · </span>
+          <span class="nowrap">{HORARIO_RESUMEN[1]}</span>
+        </span>
+      </p>
+      <p class="hero__dato">
+        <Icono nombre="mapa" size={18} />
+        <span>{DIRECCION_CORTA}</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    background: var(--navy);
+    overflow: hidden;
+  }
+  .hero__foto {
+    position: absolute;
+    inset: 0 0 auto 0;
+    aspect-ratio: 4 / 3;
+    z-index: -1;
+    background: var(--navy);
+  }
+  /* Velo para que el texto se lea siempre sobre la foto */
+  .hero__foto::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(12, 23, 40, 0.62) 0%, rgba(12, 23, 40, 0.8) 55%, var(--navy) 100%);
+  }
+  .hero__contenido {
+    padding-top: 28px;
+    padding-bottom: 32px;
+  }
+  h1 {
+    font-size: clamp(2.125rem, 1.4rem + 3.6vw, 4rem);
+    text-transform: uppercase;
+    max-width: 14ch;
+  }
+  h1::after {
+    content: '';
+    display: block;
+    width: 72px;
+    height: 3px;
+    margin-top: 14px;
+    background: var(--yellow);
+  }
+  .hero__texto {
+    margin-top: 14px;
+    max-width: 38ch;
+    color: var(--white);
+    line-height: 1.45;
+  }
+  .hero__botones {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .hero__estado {
+    margin-top: 16px;
+    display: grid;
+    gap: 4px;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    color: var(--text-muted-dark);
+  }
+  .estado {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-height: 1.35em;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .estado__punto {
+    margin-top: 0.36em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--steel);
+    flex: none;
+  }
+  :global([data-abierto='si']) .estado__punto {
+    background: #3ddc84;
+    box-shadow: 0 0 0 3px rgba(61, 220, 132, 0.25);
+  }
+  :global([data-abierto='no']) .estado__punto {
+    background: #ff8a7a;
+  }
+  .hero__dato {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  .sep {
+    display: none;
+  }
+  .hero__dato :global(svg) {
+    flex: none;
+    margin-top: 1px;
+    color: var(--yellow);
+  }
+
+  @media (max-width: 767px) {
+    .hero__dato .nowrap {
+      display: block;
+    }
+  }
+  @media (min-width: 480px) {
+    .hero__botones {
+      grid-template-columns: auto auto;
+      justify-content: start;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      min-height: min(78vh, 680px);
+      display: flex;
+      align-items: center;
+    }
+    .hero__foto {
+      inset: 0;
+      aspect-ratio: auto;
+    }
+    .hero__foto::before {
+      background: linear-gradient(
+        90deg,
+        rgba(12, 23, 40, 0.96) 0%,
+        rgba(12, 23, 40, 0.85) 38%,
+        rgba(12, 23, 40, 0.35) 75%,
+        rgba(12, 23, 40, 0.2) 100%
+      );
+    }
+    h1 {
+      max-width: 20ch;
+    }
+    .hero__contenido {
+      padding-top: 64px;
+      padding-bottom: 72px;
+    }
+    .hero__texto {
+      font-size: 1.25rem;
+      margin-top: 20px;
+    }
+    .hero__botones {
+      margin-top: 28px;
+    }
+    .hero__estado {
+      margin-top: 24px;
+      font-size: 1rem;
+    }
+    .sep {
+      display: inline;
+    }
+  }
+</style>

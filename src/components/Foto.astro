@@ -1,8 +1,33 @@
 ---
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-interface Props { src: ImageMetadata; alt: string; widths: number[]; sizes: string; prioridad?: boolean }
-const { src, alt, widths, sizes, prioridad = false } = Astro.props;
+// Foto responsive recortada a una proporción, con AVIF/WebP y JPEG de respaldo.
+import { FOTOS, type Slot } from '../data/fotos';
+import { variantes } from '../lib/fotos';
+
+interface Props {
+  slot: Slot;
+  sizes: string;
+  proporcion?: [number, number];
+  anchos?: number[];
+  class?: string;
+}
+
+const { slot, sizes, proporcion = [4, 3], anchos = [400, 640, 960, 1280], class: clase } = Astro.props;
+const datos = FOTOS[slot];
+const vs = await variantes(slot, proporcion, anchos);
+const respaldo = vs.find((v) => v.formato === 'jpeg')!;
 ---
-<Image src={src} alt={alt} widths={widths.filter((w) => w <= src.width)} sizes={sizes} format="webp" quality={60}
-  loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : undefined} decoding="async" />
+
+<picture class:list={['foto', clase]}>
+  {vs.filter((v) => v.formato !== 'jpeg').map((v) => <source type={`image/${v.formato}`} srcset={v.srcset} sizes={sizes} />)}
+  <img
+    src={respaldo.src}
+    srcset={respaldo.srcset}
+    sizes={sizes}
+    width={proporcion[0] * 100}
+    height={proporcion[1] * 100}
+    alt={datos.alt}
+    loading="lazy"
+    decoding="async"
+    style={`object-position:${datos.foco}`}
+  />
+</picture>
