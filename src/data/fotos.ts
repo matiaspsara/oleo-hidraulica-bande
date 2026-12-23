@@ -5,6 +5,9 @@
 // Al poner una foto real del taller: cambiá `alt` por lo que se ve en la foto,
 // ajustá `foco` si el recorte corta algo importante, poné `demo: false` y
 // borrá `fuente` y `licencia` (o dejá "Propia").
+//
+// La foto "frente" (frente del taller) es opcional: si no hay archivo
+// frente.jpg, la sección de horarios y ubicación no muestra foto.
 
 export type Foco =
   | 'center'
@@ -29,8 +32,13 @@ export type DatosFoto = {
   demo: boolean;
 };
 
+/** Fotos obligatorias: el build falla si falta alguna. */
 export const SLOTS = ['hero', 'mangueras', 'cilindros', 'hidrogruas', 'criques', 'taller-1', 'taller-2'] as const;
-export type Slot = (typeof SLOTS)[number];
+/** Fotos opcionales: si no hay archivo, la página no muestra nada en ese lugar. */
+export const SLOTS_OPCIONALES = ['frente'] as const;
+export type SlotObligatorio = (typeof SLOTS)[number];
+export type SlotOpcional = (typeof SLOTS_OPCIONALES)[number];
+export type Slot = SlotObligatorio | SlotOpcional;
 
 export const FOTOS: Record<Slot, DatosFoto> = {
   hero: {
@@ -79,6 +87,13 @@ export const FOTOS: Record<Slot, DatosFoto> = {
     alt: 'Pistón recién torneado en el torno, con viruta en la bancada',
     foco: 'center',
     fuente: 'Foto del taller (fotos/mecanizado-piston-torno.jpg, recortada)',
+    licencia: 'Propia',
+    demo: false,
+  },
+  frente: {
+    alt: 'Frente del taller en Av. Libertador 2241, Moreno',
+    foco: 'center',
+    fuente: 'Foto del taller',
     licencia: 'Propia',
     demo: false,
   },
