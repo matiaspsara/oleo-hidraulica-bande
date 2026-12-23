@@ -16,12 +16,23 @@ export const NEGOCIO = {
     region: 'Buenos Aires',
     pais: 'Argentina',
     paisCodigo: 'AR',
+    codigoPostal: 'B1744AZZ',
+  },
+  /** Ubicación confirmada en Google Maps (ficha del taller). */
+  mapa: {
+    /** Link de "Cómo llegar": abre la ruta hasta el taller. */
+    comoLlegar:
+      'https://www.google.com/maps/dir/?api=1&destination=Oleo%20Hidr%C3%A1ulica%20Bande%2C%20Av.%20del%20Libertador%202241%2C%20Moreno&destination_place_id=ChIJ64X3C0SVvJURwKCkKsXul2g',
+    /** Ficha del taller en Google Maps (JSON-LD hasMap). */
+    ficha:
+      'https://www.google.com/maps/search/?api=1&query=Oleo%20Hidr%C3%A1ulica%20Bande&query_place_id=ChIJ64X3C0SVvJURwKCkKsXul2g',
+    latitud: -34.6258839,
+    longitud: -58.7770376,
   },
   zonaHoraria: 'America/Argentina/Buenos_Aires',
 } as const;
 
 export const DIRECCION_CORTA = `${NEGOCIO.direccion.calle}, ${NEGOCIO.direccion.localidad}`;
-export const DIRECCION_COMPLETA = `${NEGOCIO.direccion.calle}, ${NEGOCIO.direccion.localidad}, ${NEGOCIO.direccion.provincia}, ${NEGOCIO.direccion.pais}`;
 
 /**
  * Horario por día de la semana (0 = domingo … 6 = sábado), en hora de Buenos Aires.

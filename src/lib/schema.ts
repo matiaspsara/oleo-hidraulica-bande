@@ -35,8 +35,15 @@ export function localBusiness() {
       streetAddress: NEGOCIO.direccion.calle,
       addressLocality: NEGOCIO.direccion.localidad,
       addressRegion: NEGOCIO.direccion.region,
+      postalCode: NEGOCIO.direccion.codigoPostal,
       addressCountry: NEGOCIO.direccion.paisCodigo,
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: NEGOCIO.mapa.latitud,
+      longitude: NEGOCIO.mapa.longitud,
+    },
+    hasMap: NEGOCIO.mapa.ficha,
     openingHoursSpecification: horarios(),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

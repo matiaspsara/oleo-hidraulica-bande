@@ -40,6 +40,7 @@ El 404 está en `dist/404.html`. La mayoría de los hostings lo toman solos.
 | Preguntas frecuentes | `src/data/negocio.ts` → `PREGUNTAS` |
 | Modo demo, dominio, tratamiento de color de fotos | `src/config.ts` → `DEMO`, `SITE_URL`, `TRATAR_FOTOS` |
 | Datos de cada foto (alt, recorte, fuente) | `src/data/fotos.ts` |
+| Link de "Cómo llegar", ficha de Google Maps y coordenadas | `src/data/negocio.ts` → `NEGOCIO.mapa` |
 | Colores y tipografía | `src/styles/global.css` (variables en `:root`) |
 
 Los links de WhatsApp, teléfono, mapa y email, el pie de página y los datos estructurados (JSON-LD) salen de esos archivos: si cambia el teléfono, se cambia en un solo lugar.
@@ -74,6 +75,8 @@ Pasos:
 6. Corré `npm run build` y revisá cómo quedó.
 7. Con las siete reemplazadas, poné `DEMO = false` en `src/config.ts` (o `DEMO=false npm run build`). Si queda alguna foto de muestra, el build falla y dice cuál.
 8. Con fotos reales podés apagar el filtro de color común: `TRATAR_FOTOS = false` en `src/config.ts`.
+
+La foto del frente del taller es opcional: guardala como `src/assets/fotos/frente.jpg` y aparece en "Horarios y ubicación". Si no está, no se muestra nada y el build no falla.
 
 Para sumar una tercera o cuarta foto del taller: agregá `'taller-3'` a `SLOTS` y sus datos a `FOTOS` en `src/data/fotos.ts`, y poné el archivo `taller-3.jpg`. La grilla se acomoda sola.
 

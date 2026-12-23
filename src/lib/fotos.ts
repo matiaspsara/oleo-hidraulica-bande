@@ -8,10 +8,17 @@ const archivos = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 
+function encontrar(slot: Slot) {
+  return Object.entries(archivos).filter(([ruta]) => ruta.split('/').pop()!.replace(/\.[^.]+$/, '') === slot);
+}
+
+/** Para fotos opcionales: true si hay un archivo para ese slot. */
+export function hayFoto(slot: Slot): boolean {
+  return encontrar(slot).length > 0;
+}
+
 export function imagenDe(slot: Slot): ImageMetadata {
-  const encontrados = Object.entries(archivos).filter(
-    ([ruta]) => ruta.split('/').pop()!.replace(/\.[^.]+$/, '') === slot,
-  );
+  const encontrados = encontrar(slot);
   if (encontrados.length !== 1) {
     throw new Error(
       encontrados.length

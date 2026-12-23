@@ -2,6 +2,11 @@
 import { NEGOCIO, HORARIO_VISIBLE } from '../data/negocio';
 import { linkEmail, linkMapa, linkTel, linkWhatsApp } from '../lib/links';
 import Icono from './Icono.astro';
+import Foto from './Foto.astro';
+import { hayFoto } from '../lib/fotos';
+
+// Foto opcional del frente: si no está src/assets/fotos/frente.*, no se muestra nada.
+const conFrente = hayFoto('frente');
 ---
 
 <section class="seccion" id="horarios" aria-labelledby="horarios-titulo">
@@ -48,6 +53,15 @@ import Icono from './Icono.astro';
           <span class="ubicacion__calle">{NEGOCIO.direccion.calle}</span>
           {NEGOCIO.direccion.localidad}, {NEGOCIO.direccion.provincia}
         </address>
+        {
+          conFrente && (
+            <Foto
+              slot="frente"
+              sizes="(min-width: 1264px) 500px, (min-width: 768px) calc(50vw - 56px), calc(100vw - 32px)"
+              class="ubicacion__frente"
+            />
+          )
+        }
         <a class="boton boton--primario" href={linkMapa} data-event="como-llegar:horarios">
           <Icono nombre="mapa" size={22} />
           Cómo llegar
@@ -162,6 +176,11 @@ import Icono from './Icono.astro';
     align-items: flex-start;
     gap: 12px;
     scroll-margin-top: calc(var(--header-h) + 12px);
+  }
+  .ubicacion :global(.ubicacion__frente) {
+    align-self: stretch;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
   }
   address {
     font-style: normal;
