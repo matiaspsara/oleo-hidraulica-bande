@@ -35,7 +35,12 @@ const CALIDAD: Record<Formato, number> = { avif: 52, webp: 68, jpeg: 74 };
 export type Variante = { formato: Formato; srcset: string; src: string };
 
 /** Genera los srcset recortados a una proporción, en AVIF, WebP y JPEG. */
-export async function variantes(slot: Slot, proporcion: [number, number], anchos: number[]): Promise<Variante[]> {
+export async function variantes(
+  slot: Slot,
+  proporcion: [number, number],
+  anchos: number[],
+  calidad: Partial<Record<Formato, number>> = {},
+): Promise<Variante[]> {
   const img = imagenDe(slot);
   const foco = FOTOS[slot].foco;
   const [pw, ph] = proporcion;
@@ -54,7 +59,7 @@ export async function variantes(slot: Slot, proporcion: [number, number], anchos
             fit: 'cover',
             position: foco,
             format: formato,
-            quality: CALIDAD[formato],
+            quality: calidad[formato] ?? CALIDAD[formato],
           }),
         ),
       );
@@ -67,11 +72,13 @@ export async function variantes(slot: Slot, proporcion: [number, number], anchos
   );
 }
 
-/** Héroe con dirección de arte: 4:3 en celulares, 16:9 desde 768px. */
+/** Héroe con dirección de arte: 3:4 en celulares (llena la pantalla), 16:9 desde 768px. */
 export const MEDIA_ESCRITORIO = '(min-width: 768px)';
 export async function variantesHero() {
   const [movil, escritorio] = await Promise.all([
-    variantes('hero', [4, 3], [480, 720, 1080]),
+    // Anchos de pantallas comunes a 2x (375, 414) para no bajar de más; la mitad
+    // de abajo queda bajo el velo oscuro, así que alcanza una calidad algo menor.
+    variantes('hero', [3, 4], [480, 640, 750, 828, 1080], { avif: 44, webp: 62 }),
     variantes('hero', [16, 9], [1024, 1440, 1920]),
   ]);
   return { movil, escritorio };
