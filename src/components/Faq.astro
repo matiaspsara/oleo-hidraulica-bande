@@ -20,26 +20,32 @@ import { PREGUNTAS } from '../data/negocio';
 
 <style>
   .faq {
-    margin: 32px 0 0;
+    margin: 24px 0 0;
     display: grid;
     gap: 0;
   }
   .faq__item {
-    padding: 20px 0;
+    padding: 14px 0;
     border-top: 1px solid var(--steel);
   }
   dt {
     font-family: var(--font-head);
     font-weight: 700;
-    font-size: 1.5rem;
+    font-size: 1.375rem;
     line-height: 1.15;
     color: var(--navy);
   }
   dd {
-    margin: 8px 0 0;
+    margin: 6px 0 0;
     color: var(--text-muted-light);
   }
   @media (min-width: 768px) {
+    .faq__item {
+      padding: 20px 0;
+    }
+    dt {
+      font-size: 1.5rem;
+    }
     .faq {
       grid-template-columns: 1fr 1fr;
       column-gap: 48px;

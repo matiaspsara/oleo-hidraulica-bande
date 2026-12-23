@@ -29,9 +29,9 @@ function controles() {
               `Reemplazalas en src/assets/fotos/ y poné demo: false en src/data/fotos.ts.\n`,
           );
         }
-        if (SITE_URL.includes('example.com')) {
+        if (/example\.com|\.vercel\.app/.test(SITE_URL)) {
           logger.warn(
-            `SITE_URL sigue en ${SITE_URL}. Antes de publicar, poné el dominio real en src/config.ts (o SITE_URL=https://... npm run build).`,
+            `SITE_URL es ${SITE_URL} (provisoria). Cuando tengas dominio propio, cambialo en src/config.ts (o SITE_URL=https://... npm run build).`,
           );
         }
       },

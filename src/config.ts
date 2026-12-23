@@ -15,10 +15,11 @@ function envBool(nombre: string, porDefecto: boolean): boolean {
 export const DEMO = envBool('DEMO', true);
 
 /**
- * Dominio definitivo, sin barra final. Mientras sea example.com el build avisa.
+ * URL pública, sin barra final. Por ahora la de Vercel; cambiala por el dominio
+ * propio cuando esté. Mientras no sea un dominio propio, el build avisa.
  * También se puede pasar por terminal: `SITE_URL=https://midominio.com.ar npm run build`.
  */
-export const SITE_URL = (process.env.SITE_URL || 'https://example.com').replace(/\/+$/, '');
+export const SITE_URL = (process.env.SITE_URL || 'https://oleo-hidraulica-bande.vercel.app').replace(/\/+$/, '');
 
 /** Tratamiento de color común para las fotos (más oscuras y frías). Apagalo con `false` para las fotos reales. */
 export const TRATAR_FOTOS = true;
