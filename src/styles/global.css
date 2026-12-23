@@ -21,16 +21,44 @@
   font-display: swap;
 }
 @font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('/fonts/barlow-semi-condensed-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Fallbacks con métricas ajustadas, uno por peso: así el navegador nunca
+   inventa una negrita a partir de Arial normal mientras carga la fuente. */
+@font-face {
   font-family: 'Barlow Fallback';
   src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  font-weight: 400;
   size-adjust: 96.3%;
   ascent-override: 103.8%;
   descent-override: 20.8%;
   line-gap-override: 0%;
 }
 @font-face {
+  font-family: 'Barlow Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Liberation Sans Bold');
+  font-weight: 600;
+  size-adjust: 90.8%;
+  ascent-override: 110.1%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Liberation Sans Bold');
+  font-weight: 700;
+  size-adjust: 83.8%;
+  ascent-override: 119.3%;
+  descent-override: 23.9%;
+  line-gap-override: 0%;
+}
+@font-face {
   font-family: 'Barlow Condensed Fallback';
-  src: local('Arial Bold'), local('Arial'), local('Helvetica Bold'), local('Liberation Sans Bold');
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Liberation Sans Bold');
   font-weight: 700;
   size-adjust: 75.7%;
   ascent-override: 132.1%;
@@ -51,12 +79,14 @@
   --text-muted-light: #46526a; /* sobre blanco */
 
   --font-body: 'Barlow', 'Barlow Fallback', system-ui, sans-serif;
-  --font-head: 'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', sans-serif;
+  --font-head: 'Barlow Semi Condensed', 'Barlow Semi Condensed Fallback', sans-serif;
+  /* Solo para el nombre del negocio, en mayúsculas. */
+  --font-marca: 'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', sans-serif;
 
   --gutter: 16px;
   --max: 1200px;
   --header-h: 56px;
-  --bar-h: 64px;
+  --bar-h: 69px; /* 6 + 56 + 6 de la barra móvil + 1 de borde */
   --radius: 6px;
   color-scheme: dark light;
 }
@@ -75,6 +105,7 @@
 }
 
 html {
+  font-synthesis: none;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 12px);
@@ -107,9 +138,9 @@ h2,
 h3 {
   font-family: var(--font-head);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.15;
   margin: 0;
-  letter-spacing: 0.005em;
+  letter-spacing: 0;
   text-wrap: balance;
 }
 
@@ -178,7 +209,6 @@ a {
 
 .titulo-seccion {
   font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem);
-  text-transform: uppercase;
 }
 
 /* Línea amarilla fina, motivo del folleto */

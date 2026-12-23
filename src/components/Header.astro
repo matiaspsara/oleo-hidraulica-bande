@@ -49,7 +49,8 @@ const e3 = await getImage({ src: emblema, width: 132, height: 132, format: 'webp
     top: 0;
     z-index: 50;
     background: var(--navy);
-    border-bottom: 1px solid rgba(217, 217, 217, 0.14);
+    /* Línea inferior como sombra para no sumar alto (máximo 56px en celular). */
+    box-shadow: 0 1px 0 rgba(217, 217, 217, 0.14);
   }
   .header__fila {
     display: flex;
@@ -72,7 +73,7 @@ const e3 = await getImage({ src: emblema, width: 132, height: 132, format: 'webp
     flex: none;
   }
   .marca__nombre {
-    font-family: var(--font-head);
+    font-family: var(--font-marca);
     font-weight: 700;
     font-size: 1.1875rem;
     line-height: 1.05;
@@ -92,12 +93,10 @@ const e3 = await getImage({ src: emblema, width: 132, height: 132, format: 'webp
   .header__llamar-largo {
     display: none;
   }
-  @media (max-width: 339px) {
-    .marca__nombre {
-      font-size: 1.0625rem;
-    }
+  /* En celular se llama desde la barra de abajo: el header queda con la marca sola. */
+  @media (max-width: 767px) {
     .header__llamar {
-      padding-inline: 10px;
+      display: none;
     }
   }
   @media (min-width: 768px) {
