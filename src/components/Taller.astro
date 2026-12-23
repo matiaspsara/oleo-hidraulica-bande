@@ -24,16 +24,16 @@ import Foto from './Foto.astro';
 
 <style>
   .taller__texto {
-    margin-top: 20px;
+    margin-top: 16px;
     font-size: 1.25rem;
     font-weight: 600;
   }
   .taller__fotos {
-    margin-top: 28px;
+    margin-top: 20px;
     display: grid;
-    gap: 16px;
+    gap: 12px;
   }
-  .taller__foto {
+  .taller__fotos :global(.taller__foto) {
     aspect-ratio: 4 / 3;
     border-radius: var(--radius);
   }

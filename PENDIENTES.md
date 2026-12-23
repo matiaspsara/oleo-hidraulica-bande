@@ -24,28 +24,29 @@ Si alguno de estos es cierto y querés que figure, avisanos. Sin tu confirmació
 
 Más adelante, si hay contenido real para llenarlas, podría convenir una página aparte para **mangueras** (medidas, presiones, tipos de terminales, mangueras de A/C y dirección, fotos de la prensa) y otra para **cilindros** (tipos de reparación, cambio de sellos, rectificado de vástago, fabricación a medida, fotos de trabajos). Sin ese contenido, páginas extra no ayudan y es mejor una sola página fuerte.
 
-## 3. Fotos para sacar con el celular
+## 3. Fotos
 
-Apaisadas (celular acostado), con buena luz, sin patentes de clientes ni caras que no quieran salir. Mejor varias de cada una para elegir. Mandalas como JPG (si es iPhone, compartiéndolas por WhatsApp ya se convierten).
+Ya usamos cuatro fotos del taller: el cilindro en la morsa (`cilindros`), la prensa de banco (`criques`), el interior con estanterías (`taller-1`) y el pistón en el torno (`taller-2`).
+
+- [ ] **Confirmar que la foto de la prensa es del taller.** Tiene piso de cerámica y un cartel de ofertas al fondo (lo difuminamos), distinto del resto de las fotos. Si es de otro lugar, la sacamos.
+
+Faltan estas. Apaisadas (celular acostado), con buena luz, sin patentes de clientes ni caras que no quieran salir. Mejor varias de cada una para elegir. Mandalas como JPG (si es iPhone, compartiéndolas por WhatsApp ya se convierten).
 
 | Archivo | Qué sacar |
 |---|---|
+| `mangueras` | Mangueras hidráulicas con los terminales prensados, recién armadas. Ninguna de las fotos actuales muestra esto. |
 | `hero` | Mangueras armadas o un cilindro de cerca, con fondo oscuro. Es la foto más importante: va arriba de todo. |
-| `mangueras` | Mangueras hidráulicas con los terminales prensados, recién armadas. |
-| `cilindros` | Un cilindro en el banco, desarmado o terminado. |
 | `hidrogruas` | Una hidrogrúa, volcador o batea que hayan reparado (sin la patente). |
-| `criques` | Un crique carro, una zorra o una prensa en el taller. |
-| `taller-1` | El interior del taller, ordenado, sin carteles de otras marcas. |
-| `taller-2` | Herramientas, piezas o manos trabajando. |
 | Extra | El frente del taller, con el número a la vista (ayuda a que la gente lo encuentre). |
 | Extra | La prensa de armar mangueras. |
+| Opcional | Un crique carro o una zorra sin marcas grandes a la vista (la de las fotos actuales tiene el logo del fabricante en grande). |
 
 ## 4. Pasos para el lanzamiento
 
 1. [ ] Reemplazar las siete fotos de muestra por las del taller (ver "Cambiar las fotos" en `README.md`) y marcar cada una con `demo: false` en `src/data/fotos.ts`.
 2. [ ] Poner `DEMO = false` en `src/config.ts`. Con eso se saca el `noindex` y Google puede indexar la página.
 3. [ ] Comprar o conectar el dominio y publicar la carpeta `dist` en el hosting.
-4. [ ] Poner el dominio en `SITE_URL` (`src/config.ts`) y volver a compilar.
+4. [ ] Poner el dominio en `SITE_URL` (`src/config.ts`; hoy está la URL provisoria de Vercel) y volver a compilar.
 5. [ ] Validar los datos estructurados en <https://search.google.com/test/rich-results> y <https://validator.schema.org> con la dirección real.
 6. [ ] Dar de alta el sitio en Google Search Console y enviar el sitemap (`https://tu-dominio/sitemap-index.xml`).
 

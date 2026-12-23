@@ -1,5 +1,6 @@
 ---
 // Foto responsive recortada a una proporción, con AVIF/WebP y JPEG de respaldo.
+// Opcional: otra proporción para celulares (< 768px), recortada en el build.
 import { FOTOS, type Slot } from '../data/fotos';
 import { variantes } from '../lib/fotos';
 
@@ -8,16 +9,33 @@ interface Props {
   sizes: string;
   proporcion?: [number, number];
   anchos?: number[];
+  proporcionMovil?: [number, number];
+  anchosMovil?: number[];
   class?: string;
 }
 
-const { slot, sizes, proporcion = [4, 3], anchos = [400, 640, 960, 1280], class: clase } = Astro.props;
+const {
+  slot,
+  sizes,
+  proporcion = [4, 3],
+  anchos = [400, 640, 960, 1280],
+  proporcionMovil,
+  anchosMovil = [480, 720, 1080],
+  class: clase,
+} = Astro.props;
 const datos = FOTOS[slot];
 const vs = await variantes(slot, proporcion, anchos);
+const movil = proporcionMovil ? await variantes(slot, proporcionMovil, anchosMovil) : [];
 const respaldo = vs.find((v) => v.formato === 'jpeg')!;
+const MEDIA_MOVIL = '(max-width: 767px)';
 ---
 
 <picture class:list={['foto', clase]}>
+  {
+    movil.map((v) => (
+      <source media={MEDIA_MOVIL} type={`image/${v.formato}`} srcset={v.srcset} sizes="calc(100vw - 32px)" />
+    ))
+  }
   {vs.filter((v) => v.formato !== 'jpeg').map((v) => <source type={`image/${v.formato}`} srcset={v.srcset} sizes={sizes} />)}
   <img
     src={respaldo.src}

@@ -17,7 +17,7 @@ npm run test:horarios  # prueba la lógica de abierto/cerrado
 El build avisa en la terminal:
 
 - **MODO DEMO activo**: mientras `DEMO` sea `true`, todas las páginas llevan `noindex` y se listan las fotos que siguen siendo de muestra.
-- **SITE_URL sigue en example.com**: hasta que se cargue el dominio real.
+- **SITE_URL provisoria**: mientras la URL sea la de Vercel (`https://oleo-hidraulica-bande.vercel.app`) o example.com, hasta cargar el dominio propio.
 
 ## Publicar
 
@@ -52,7 +52,7 @@ Los links de contacto llevan `data-event="accion:seccion[:servicio]"`, por ejemp
 
 ## Cambiar las fotos
 
-Las siete fotos actuales son **de muestra** (fotos libres de Pexels y dos ilustraciones). Se reemplazan sin tocar código.
+Hoy hay cuatro fotos reales del taller (`cilindros`, `criques`, `taller-1`, `taller-2`) y tres de muestra de Pexels (`hero`, `mangueras`, `hidrogruas`). Se reemplazan sin tocar código.
 
 | Archivo | Dónde va | Qué tiene que mostrar |
 |---|---|---|
